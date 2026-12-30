@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>SOIL Setoda アクティビティ申込</title>
+<meta name="claude:search" content="SOIL Setoda のアクティビティお申し込みフォームのデザイン試作。写真のカードから体験を選び、日時と人数、連絡先を入れて確認まで進む。日本語と英語を切り替えられる予約フォーム。海の青とレモン色のスマホ向けページ。">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+@font-face{font-family:"Staple Reply";src:local("Reply"),local("Reply-Regular")}
+:root{--primary-color:#0d4a63;--deep-color:#08344a;--accent-color:#ffd93b;--ink-color:#12262e;--sub-color:#4d636c;--line-color:#c9d6da;--bg-color:#fff;--field-color:#eef5f6;--error-color:#b3261e;--content-width:1080px;--z-index-bar:10;
+--f-body:"Staple Reply","Source Han Sans JP","Source Han Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg-color);color:var(--ink-color);color-scheme:light;font:16px/1.8 var(--f-body);overflow-x:clip}
+h1,h2,h3,p,dl,dd,fieldset{margin:0;padding:0;border:0}
+h2{font-size:26px;line-height:1.4;font-weight:700;letter-spacing:.04em}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--primary-color);outline-offset:3px}
+.l_inner{width:min(100% - 32px,var(--content-width));margin-inline:auto}
+.l_section{padding-block:40px}
+.u_note{color:var(--sub-color);font-size:14px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{position:relative;background:var(--deep-color);color:#fff}
+.hero_img{width:100%;height:clamp(300px,52vh,460px);object-fit:cover;object-position:38% 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#08344a99,#08344a00 32%,#08344a00 50%,#08344ae6)}
+.hero_bar,.hero_body{position:absolute;z-index:1;left:0;right:0}
+.hero_bar{top:12px}.hero_bar .l_inner{display:flex;justify-content:space-between;align-items:center}
+.hero_brand{font-weight:700;font-size:18px}
+.hero_lang{display:flex;border:1px solid #ffffffb3;border-radius:22px;overflow:hidden}
+.hero_lang button{min-height:42px;padding:0 14px;border:0;background:#08344a80;color:#fff;font-size:14px}
+.hero_lang button[aria-pressed=true]{background:#fff;color:var(--deep-color);font-weight:700}
+.hero_body{bottom:24px}
+.hero h1{font-size:clamp(32px,8.4vw,52px);line-height:1.25;letter-spacing:.03em}
+.hero_lead{margin-top:8px;max-width:34em;font-size:15px}
+</style>
+<p style="background:#ffd93b;color:#08344a;font-weight:700;font-size:14px;line-height:1.6;padding:10px 16px;text-align:center" data-t="proto">デザイン試作です。送信しても、まだどこにも届きません。料金も確認前のものです。</p>
+<header class="hero" id="top">
+  <img class="hero_img" src="img/tatara.jpg" width="1200" height="720" alt="">
+  <div class="hero_bar"><div class="l_inner"><span class="hero_brand">SOIL Setoda</span>
+    <div class="hero_lang" role="group" aria-label="Language"><button type="button" id="lang-ja" class="js_lang" data-lang="ja" aria-pressed="true">日本語</button><button type="button" id="lang-en" class="js_lang" data-lang="en" aria-pressed="false">English</button></div></div></div>
+  <div class="hero_body"><div class="l_inner"><h1 data-t="title">アクティビティ<br>お申し込み</h1><p class="hero_lead" data-t="lead">体験を選んで、ご希望の日時をお送りください。空きを確認して、メールでご連絡します。</p></div></div>
+</header>
+
+<style>
+.steps{background:var(--primary-color);color:#fff}
+.steps ol{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.steps li{padding:12px 4px;text-align:center;font-size:14px;color:#cfe3ea;border-bottom:4px solid transparent}
+.steps li[aria-current]{color:#fff;font-weight:700;border-color:var(--accent-color)}
+</style>
+<nav class="steps" aria-label="Steps"><ol class="l_inner"><li data-t="s1" aria-current="step">体験を選ぶ</li><li data-t="s2">日時と人数</li><li data-t="s3">連絡先</li></ol></nav>
+
+<form id="form" novalidate>
+<style>
+.filter{display:flex;gap:8px;overflow-x:auto;margin:20px -16px 24px;padding:4px 16px;scrollbar-width:none}
+.filter button,.chip span{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line-color);border-radius:22px;background:#fff;font-size:15px;white-space:nowrap}
+.filter button[aria-pressed=true]{background:var(--primary-color);border-color:var(--primary-color);color:#fff}
+.m_cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+.m_card{position:relative;display:block;cursor:pointer}
+.m_card input,.chip input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.m_card_photo{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:var(--field-color)}
+.m_card_photo img{width:100%;height:100%;object-fit:cover}
+.m_card_season{position:absolute;left:8px;bottom:8px;background:#fff;border-radius:4px;padding:1px 8px;font-size:13px}
+.m_card_check{position:absolute;right:8px;top:8px;width:32px;height:32px;border-radius:50%;background:var(--accent-color);display:none;place-items:center}
+.m_card h3{margin-top:10px;font-size:15px;line-height:1.5;font-weight:700}
+.m_card p{font-size:14px;line-height:1.6;color:var(--sub-color)}
+.m_card:has(:checked) .m_card_photo{box-shadow:0 0 0 4px var(--accent-color),0 0 0 6px var(--deep-color)}
+.m_card:has(:checked) .m_card_check{display:grid}
+.m_card:has(:focus-visible){outline:3px solid var(--primary-color);outline-offset:6px;border-radius:10px}
+.undecided{margin-top:32px;width:100%;min-height:56px;border:1px solid var(--primary-color);border-radius:10px;background:#fff;color:var(--primary-color);font-weight:700}
+@media(min-width:768px){.m_cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px}.m_card h3{font-size:17px}}
+@media(min-width:1080px){.m_cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<section class="l_section js_step" id="step-1"><div class="l_inner">
+  <h2 data-t="h1">どの体験にしますか</h2>
+  <div class="filter js_filter" role="group"></div>
+  <div class="m_cards js_cards"></div>
+  <button type="button" class="undecided" id="undecided" data-t="undecided">まだ決めていないので相談したい</button>
+</div></section>
+
+<style>
+.plan{display:grid;gap:32px}
+.tour{background:var(--deep-color);color:#fff;border-radius:12px;overflow:hidden;align-self:start}
+.tour img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.tour_body{padding:20px}
+.tour h3{font-size:20px;line-height:1.5}
+.tour p{font-size:15px;margin-top:8px}
+.tour dl{margin-top:16px;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:6px 12px;font-size:14px}
+.tour dt{color:#b9d6e0}.tour dd{white-space:pre-line}
+.tour button{margin-top:16px;min-height:44px;padding:0 18px;border:1px solid #fff;border-radius:22px;background:none;color:#fff;font-size:14px}
+.fields{display:grid;gap:32px;align-content:start}
+.field>label,.field legend,.field_label{display:block;font-weight:700;padding:0;margin-bottom:8px}
+.req{margin-left:8px;padding:2px 8px;border-radius:4px;background:var(--accent-color);font-size:13px;font-weight:500}
+.field input:not([type=radio],[type=checkbox]),.field textarea,.field select{width:100%;min-height:54px;padding:12px 14px;border:1px solid #7f979f;border-radius:8px;background:#fff;font-size:16px;-webkit-appearance:none;appearance:none}
+.field textarea{min-height:120px;display:block}
+.field [aria-invalid=true]{border:2px solid var(--error-color)}
+.field_error{color:var(--error-color);font-size:14px;font-weight:500;margin-top:6px}
+.field_error:empty{display:none}
+.field .u_note{margin-top:6px}
+.open{margin-top:12px}
+.field input:disabled{background:var(--field-color);color:#7f979f;border-color:var(--line-color)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip:has(:checked) span{background:var(--primary-color);border-color:var(--primary-color);color:#fff;font-weight:700}
+.chip:has(:focus-visible) span{outline:3px solid var(--primary-color);outline-offset:3px}
+.counts{border-top:1px solid var(--line-color)}
+.count{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line-color)}
+.count small{display:block;color:var(--sub-color);font-size:13px;line-height:1.5}
+.bikes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bikes .count{flex-direction:column;align-items:stretch;gap:8px;padding:0 0 12px;border:1px solid var(--line-color);border-radius:10px;overflow:hidden;background:#fff}
+.bikes .is-active{border-color:var(--deep-color);box-shadow:0 0 0 2px var(--accent-color)}
+.bikes img{width:100%;height:auto}.bikes .count_text{padding:4px 12px 0;flex:1;font-weight:700;line-height:1.5}.bikes small{font-weight:400}
+.bikes .count_ctl{justify-content:center}.bikes .count:last-child{grid-column:1/-1}
+.count_ctl{display:flex;align-items:center;flex:none}
+.count button{width:46px;height:46px;border:1px solid var(--primary-color);border-radius:50%;background:#fff;color:var(--primary-color);font-size:22px;line-height:1}
+.count button:disabled{border-color:var(--line-color);color:#8fa3aa;cursor:default}
+.count output{width:46px;text-align:center;font-size:20px;font-weight:700}
+@media(min-width:768px){.plan{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px}}
+</style>
+<section class="l_section js_step" id="step-2" hidden><div class="l_inner">
+  <h2 data-t="h2" tabindex="-1">日時と人数</h2><div style="height:24px"></div>
+  <div class="plan"><div class="tour js_tour"></div><div class="fields">
+    <div class="field"><label for="date"><span data-t="date">ご希望日</span></label><input type="date" id="date" aria-describedby="date-error date-note"><div class="chips open"><label class="chip"><input type="checkbox" id="dateOpen"><span data-t="dateOpen">日程は未定</span></label></div><p class="field_error" id="date-error" role="alert"></p><p class="u_note" id="date-note"></p></div>
+    <fieldset class="field"><legend data-t="time">開始時間</legend><div class="chips js_times"></div><p class="u_note js_time-note"></p></fieldset>
+    <div class="field js_rental"><span class="field_label" data-t="plan">プラン</span><div class="chips js_plans"></div></div>
+    <div class="field js_rental"><span class="field_label"><span data-t="bikes">自転車と台数</span></span><div class="bikes js_bikes"></div><p class="u_note" data-t="bikeNote">台数に限りがあり、ご希望に添えない場合があります。</p></div>
+    <div class="field js_rental"><label for="height" data-t="height">乗る方の身長</label><input id="height" autocomplete="off"></div>
+    <div class="field"><span class="field_label"><span data-t="people">人数</span></span><div class="counts js_people"></div><div class="chips open"><label class="chip"><input type="checkbox" id="peopleOpen"><span data-t="peopleOpen">人数は未定</span></label></div><p class="field_error" id="people-error" role="alert"></p><p class="u_note js_people-note"></p></div>
+  </div></div>
+</div></section>
+
+<style>.contact{max-width:620px;margin-inline:auto}.contact h2{margin-bottom:24px}</style>
+<section class="l_section js_step" id="step-3" hidden><div class="l_inner"><div class="contact">
+  <h2 data-t="h3" tabindex="-1">ご連絡先</h2>
+  <div class="fields">
+    <div class="field"><label for="name"><span data-t="name">お名前</span><span class="req" data-t="req">必須</span></label><input id="name" autocomplete="name" aria-describedby="name-error"><p class="field_error" id="name-error" role="alert"></p></div>
+    <div class="field"><label for="email"><span data-t="email">メールアドレス</span><span class="req" data-t="req">必須</span></label><input id="email" type="email" inputmode="email" autocomplete="email" aria-describedby="email-error"><p class="field_error" id="email-error" role="alert"></p><p class="u_note" data-t="emailNote">空き状況のご連絡をお送りします。</p></div>
+    <div class="field"><label for="tel" data-t="tel">電話番号</label><input id="tel" type="tel" autocomplete="tel"></div>
+    <fieldset class="field"><legend data-t="stay">ご宿泊先</legend><div class="chips js_stays"></div></fieldset>
+    <div class="field"><label for="memo" data-t="memo">ご質問・ご要望</label><textarea id="memo"></textarea></div>
+  </div>
+</div></div></section>
+
+<style>
+.review{border-top:2px solid var(--primary-color);margin:0 0 24px}
+.review div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line-color)}
+.review dt{color:var(--sub-color);font-size:14px}.review dd{overflow-wrap:anywhere;white-space:pre-line}
+.policy{background:var(--field-color);border-radius:10px;padding:16px 18px;font-size:14px}
+.done{text-align:center;padding-block:24px}.done svg{width:88px;height:88px}.done h2{margin:16px 0 12px}
+.done button{margin-top:28px;min-height:52px;padding:0 28px;border:1px solid var(--primary-color);border-radius:26px;background:#fff;color:var(--primary-color);font-weight:700}
+</style>
+<section class="l_section js_step" id="step-4" hidden><div class="l_inner"><div class="contact">
+  <h2 data-t="h4" tabindex="-1">この内容でよろしいですか</h2><dl class="review js_review"></dl>
+  <p class="policy" data-t="policy">まだ予約は確定していません。空きを確認してメールでお返事し、そこで予約が確定します。催行側の都合や天候により、中止になることがあります。</p>
+  <p class="field_error" id="send-error" role="alert"></p>
+</div></div></section>
+<section class="l_section js_step" id="step-5" hidden><div class="l_inner"><div class="contact done">
+  <svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="44" fill="#ffd93b"/><path d="M26 45l13 13 24-27" fill="none" stroke="#08344a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h2 tabindex="-1" class="js_done-title"></h2><p class="js_done-text"></p><button type="button" id="restart" data-t="restart">最初に戻る</button>
+</div></div></section>
+
+<style>
+.bar{position:fixed;z-index:var(--z-index-bar);left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line-color);padding:12px 0 max(12px,env(safe-area-inset-bottom))}
+.bar .l_inner{display:flex;align-items:center;gap:12px}
+.bar_pick{flex:1;font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bar_back,.bar_next{min-height:56px;border-radius:28px;font-weight:700;flex:none}
+.bar_back{padding:0 18px;border:0;background:none;color:var(--primary-color)}
+.bar_next{padding:0 28px;border:0;background:var(--accent-color);color:var(--deep-color)}
+.bar_next:disabled{background:#e3eaec;color:#5c7078;cursor:default}
+.foot{background:var(--deep-color);color:#fff;padding:32px 0 136px;font-size:14px}.foot a{color:#fff}.foot p+p{margin-top:8px}
+</style>
+<div class="bar js_bar"><div class="l_inner"><button type="button" class="bar_back" id="back" data-t="back" hidden>戻る</button><span class="bar_pick js_pick" aria-live="polite"></span><button type="submit" class="bar_next" id="next"></button></div></div>
+</form>
+<footer class="foot"><div class="l_inner"><p>SOIL Setoda　<a href="tel:0845-25-6111">0845-25-6111</a></p><p data-t="proto">デザイン試作です。送信しても、まだどこにも届きません。</p></div></footer>
+
+<script>{
+// 本番でつなぐとき：受け取り側（Apps Script など）のURLを入れる。空のあいだは送信しない
+const ENDPOINT='';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const T={
+ja:{title:'アクティビティ<br>お申し込み',lead:'体験を選んで、ご希望の日時をお送りください。空きを確認して、メールでご連絡します。',s1:'体験を選ぶ',s2:'日時と人数',s3:'連絡先',h1:'どの体験にしますか',h2:'日時と人数',h3:'ご連絡先',h4:'この内容でよろしいですか',undecided:'まだ決めていないので相談したい',req:'必須',date:'ご希望日',time:'開始時間',plan:'プラン',bikes:'自転車と台数',bikeNote:'台数に限りがあり、ご希望に添えない場合があります。',height:'乗る方の身長',people:'人数',name:'お名前',email:'メールアドレス',emailNote:'空き状況のご連絡をお送りします。',tel:'電話番号',stay:'ご宿泊先',memo:'ご質問・ご要望',policy:'まだ予約は確定していません。空きを確認してメールでお返事し、そこで予約が確定します。催行側の都合や天候により、中止になることがあります。',restart:'最初に戻る',exp:'体験',dateOpen:'日程は未定',peopleOpen:'人数は未定',openNote:'候補日があれば、このあとの質問欄にお書きください。',back:'戻る',proto:'デザイン試作です。送信しても、まだどこにも届きません。料金も確認前のものです。',
+next:'次へ',check:'確認する',send:'この内容で送る',pickNone:'体験を選んでください',change:'体験を選び直す',lSeason:'時期',lTime:'時間',lPrice:'料金',lInc:'含むもの',lCut:'受付締切',lNote:'ご案内',adult:'大人',kid:'お子さま',any:'未定',cut:(d,h)=>(d===1?'前日':d+'日前')+h+'まで',eDate:'ご希望日を選ぶか、「日程は未定」を押してください',eSoon:'受付締切を過ぎています。もう少し先の日をお選びください',eSeason:s=>`この体験の時期は${s}です。別の日をお選びください`,ePeople:'人数を入れるか、「人数は未定」を押してください',eName:'お名前を入れてください',eEmail:'メールアドレスをご確認ください',min2:'2名から催行します。',over:'5名以上の場合は、空きを確認してご相談させてください。',unit:'名',bikeUnit:'台',sunTime:'季節により時間が変わります。',doneT:'試作の送信まで進みました',doneP:'本番では、ここで受付完了の画面になり、確認メールが届きます。今は、どこにも送っていません。',liveT:'お申し込みを受け付けました',liveP:'空きを確認して、メールでご連絡します。',eSend:'送信できませんでした。時間をおいてもう一度お試しいただくか、お電話ください。',minus:'減らす',plus:'増やす',heightPh:'例：165cm、150cm'},
+en:{title:'Book an<br>activity',lead:'Choose an experience and tell us when you would like to come. We will check availability and reply by email.',s1:'Experience',s2:'Date & group',s3:'Contact',h1:'What would you like to do?',h2:'Date and group',h3:'Your contact details',h4:'Does everything look right?',undecided:'I have not decided yet, please advise me',req:'Required',date:'Preferred date',time:'Start time',plan:'Rental length',bikes:'Bikes',bikeNote:'Numbers are limited, so your first choice may not be available.',height:'Height of each rider',people:'Group size',name:'Full name',email:'Email',emailNote:'We will send availability to this address.',tel:'Phone number',stay:'Where are you staying?',memo:'Questions or requests',policy:'This is not a confirmed booking yet. We will check availability and confirm by email. Activities may be cancelled due to weather or operational reasons.',restart:'Back to start',exp:'Experience',dateOpen:'I have not decided on a date',peopleOpen:'Group size not decided',openNote:'If you have dates in mind, add them under questions on the next page.',back:'Back',proto:'Design prototype. Nothing you submit is sent anywhere yet, and prices are not final.',
+next:'Next',check:'Review',send:'Send request',pickNone:'Choose an experience',change:'Choose another',lSeason:'Season',lTime:'Time',lPrice:'Price',lInc:'Included',lCut:'Book by',lNote:'Notes',adult:'Adults',kid:'Children',any:'Not sure',cut:(d,h)=>`${h}, ${d} day${d>1?'s':''} before`,eDate:'Choose a date, or tell us you have not decided',eSoon:'Bookings for this date have closed. Please choose a later date',eSeason:s=>`This experience runs ${s}. Please choose another date`,ePeople:'Enter your group size, or tell us you have not decided',eName:'Please enter your name',eEmail:'Please check your email address',min2:'Minimum 2 guests.',over:'For 5 or more guests, we will check what we can arrange.',unit:'',bikeUnit:'',sunTime:'Times change with the season.',doneT:'You reached the end of the prototype',doneP:'In the live version, guests see a confirmation here and receive an email. Nothing was sent.',liveT:'We have received your request',liveP:'We will check availability and reply by email.',eSend:'We could not send your request. Please try again later or call us.',minus:'Fewer',plus:'More',heightPh:'e.g. 165cm, 150cm'}};
+const CAT=[['all','すべて','All'],['cycle','サイクリング','Cycling'],['farm','収穫','Harvest'],['culture','神社・文化','Culture'],['sea','海・アクティブ','Sea & active']];
+const Y=['通年','year-round'],H=(a,b)=>Array.from({length:b-a+1},(_,i)=>String(a+i).padStart(2,'0')+':00');
+// 内容と料金：「SOIL Setoda web」シートの Activities タブより
+const TOURS=[
+{id:'rental',c:'cycle',n:['しまなみを巡る「レンタサイクル」','Shimanami bike rental'],p:['3時間 2,000円〜／1日 3,000円〜','3 hours from ¥2,000 / 1 day from ¥3,000'],s:Y,d:['10:00〜20:00','10:00–20:00'],t:H(10,17),cut:[1,'17:30'],x:['マウンテンバイクから電動自転車まで、しまなみ海道を好きなペースで走れます。','From mountain bikes to e-bikes, ride the Shimanami Kaido at your own pace.'],i:['自転車、ヘルメット','Bike and helmet'],o:['当日20:00までにご返却ください。乗り捨てはできません。','Return the bike by 20:00 the same day. One-way rental is not available.']},
+{id:'tatara',c:'cycle',n:['多々羅大橋を渡るサイクリングツアー','Tatara Bridge cycling tour'],p:['1名 11,000円〜／2〜4名 8,400円〜/人','1 guest from ¥11,000 / 2–4 from ¥8,400 each'],s:Y,d:['約150分','150 min'],t:['09:00','13:30'],cut:[1,'17:00'],x:['レモン谷を登り、多々羅大橋を渡って大三島のしまなみ公園へ。','Climb Lemon Valley and cross the Tatara Bridge to Omishima Island.'],i:['自転車、ヘルメット、お水','Bike, helmet and water'],o:['電動自転車は1名 12,500円、2〜4名 9,900円/人です。','With an e-bike: ¥12,500 for 1 guest, ¥9,900 each for 2–4.']},
+{id:'oyamazumi',c:'cycle',n:['大山祇神社サイクリングツアー','Oyamazumi Shrine cycling tour'],p:['1名 19,500円〜／2〜4名 13,000円〜/人','1 guest from ¥19,500 / 2–4 from ¥13,000 each'],s:Y,d:['約240分','240 min'],t:['09:30','13:30'],cut:[1,'17:00'],x:['橋を渡り、日本総鎮守の大山祇神社を目指します。坂道が続くので、体力に自信のある方に。','Ride over the bridge to Oyamazumi Shrine. The hills suit guests with good stamina.'],i:['自転車、ヘルメット、お水','Bike, helmet and water'],o:['電動自転車は1名 21,500円、2〜4名 15,000円/人です。','With an e-bike: ¥21,500 for 1 guest, ¥15,000 each for 2–4.']},
+{id:'lemonride',c:'cycle farm',n:['レモン収穫サイクリングツアー','Lemon harvest cycling tour'],p:['11,500円/人','¥11,500 each'],s:['11月〜4月','November to April'],m:[11,12,1,2,3,4],min:2,d:['約180分','180 min'],t:['09:30','13:30'],cut:[2,'17:00'],x:['対岸の高根島へ自転車で渡り、農薬や除草剤を使わない畑でレモンを収穫します。','Cycle to Takane Island and pick lemons in a grove free of pesticides and herbicides.'],i:['レモン8個、送迎、ホットレモン、スナック','8 lemons, transfer, hot lemon drink and snack'],o:['11歳以上の方が対象です。汚れてもよい靴でお越しください。','For ages 11 and over. Wear shoes that can get dirty.']},
+{id:'lemon',c:'farm',n:['レモン収穫体験','Lemon harvest'],p:['1名 7,000円／2〜4名 5,900円/人','1 guest ¥7,000 / 2–4 ¥5,900 each'],s:['11月〜4月','November to April'],m:[11,12,1,2,3,4],d:['約60分','60 min'],t:['09:30','13:30'],cut:[1,'17:00'],x:['30年以上、農薬やワックスを使わずに育ててきた農家さんの畑へ。収穫のあとは、もぎたてのレモンでひと休み。','Visit a farm that has grown lemons without pesticides or wax for over 30 years, then enjoy a fresh lemon drink.'],i:['送迎、レモン8個、ホットレモンまたはレモンソーダ','Transfer, 8 lemons, hot lemon or lemon soda'],o:['11月と12月はグリーンレモンです。汚れてもよい靴でお越しください。','Lemons are green in November and December. Wear shoes that can get dirty.']},
+{id:'zazen',c:'culture',n:['朝の向上寺 座禅体験','Morning Zen at Kojoji Temple'],p:['1名 5,800円／2〜4名 5,000円/人','1 guest ¥5,800 / 2–4 ¥5,000 each'],s:Y,d:['約90分','90 min'],t:['07:00'],cut:[2,'17:00'],x:['石段を登って徒歩7分。住職のご指導で30〜40分の座禅を体験し、国宝の三重塔を眺めて歩きます。','A 7-minute walk up stone steps to sit for 30–40 minutes with the head priest, then see the national treasure pagoda.'],i:['冬はホッカイロ','Hand warmers in winter'],o:['7:00に出発します。冬は暖房がないので、暖かい服装でお越しください。','We leave at 7:00 sharp. There is no heating, so dress warmly in winter.']},
+{id:'walk',c:'culture',n:['しおまち散歩','Shiomachi stroll'],p:['1名 3,000円／2〜4名 2,000円/人','1 guest ¥3,000 / 2–4 ¥2,000 each'],s:Y,d:['約60分','60 min'],t:H(9,16),cut:[1,'17:00'],x:['常夜灯から高根大橋、三重塔へ。平山郁夫画伯のスケッチポイントを巡る、のんびりした散歩です。','From the old lighthouse to Takane Bridge and the pagoda, past spots painter Ikuo Hirayama sketched.'],i:['ガイド','Guide']},
+{id:'winery',c:'culture',n:['大山祇神社参拝と大三島みんなのワイナリー醸造所見学','Oyamazumi Shrine and winery visit'],p:['12,000円/人','¥12,000 each'],s:['11月〜8月中旬','November to mid-August'],m:[11,12,1,2,3,4,5,6,7,8],d:['約240分','240 min'],t:['09:00','13:00'],cut:[7,'17:00'],x:['大山祇神社に参拝し、展望台まで散策。大三島で初のワイナリーで、醸造所の見学と試飲を楽しみます。','Visit the shrine, walk to a lookout, then tour Omishima’s first winery with a tasting.'],i:['ガイド、送迎、醸造所見学、ワイン試飲1杯','Guide, transfer, winery tour and one tasting glass']},
+{id:'sup',c:'sea',n:['SUP体験','Stand-up paddleboarding'],p:['1名 9,000円／2名以上 8,000円/人','1 guest ¥9,000 / 2+ ¥8,000 each'],s:['5月〜9月','May to September'],m:[5,6,7,8,9],d:['約120分','120 min'],z:1,cut:[2,'17:00'],x:['インストラクターが丁寧にコツをお伝えします。コースは当日の海を見て決めます。','An instructor will show you the basics, and choose the course for the day’s conditions.'],i:['ボード、講習、お水','Board, lesson and water'],o:['11歳以下のお子さまは、1,200円/人でガイドのボートに同乗できます。','Children 11 and under can ride with the guide for ¥1,200 each.']},
+{id:'sunsetsup',c:'sea',n:['サンセットSUP','Sunset paddleboarding'],p:['1名 9,000円／2名以上 8,000円/人','1 guest ¥9,000 / 2+ ¥8,000 each'],s:['5月〜9月','May to September'],m:[5,6,7,8,9],d:['約90分','90 min'],t:[],sun:1,cut:[2,'17:00'],x:['夕日に向かって漕いだり、ボードの上でただ眺めたり。静かな海で過ごすショートツアーです。','Paddle toward the sunset, or simply float and watch it, on this short tour.'],i:['ボード、講習、お水','Board, lesson and water'],o:['11歳以下のお子さまは、1,200円/人でガイドのボートに同乗できます。','Children 11 and under can ride with the guide for ¥1,200 each.']},
+{id:'cruise',c:'sea',n:['サンセットクルーズ','Sunset cruise'],p:['2名 86,900円〜','From ¥86,900 for 2'],s:Y,d:['約120分','120 min'],t:['17:00'],sun:1,cut:[2,'17:00'],x:['1日1便。橋の下をくぐり、能島のまわりや渦潮を巡って、最後に夕日を眺めます。','One departure a day. Pass under bridges, see Noshima and the whirlpools, and end with the sunset.'],i:['ソフトドリンク、ライフジャケット','Soft drinks and life jackets'],o:['料金は人数とお飲み物で変わります。','Price depends on group size and drinks.']},
+{id:'bonfire',c:'sea',n:['瀬戸内夕暮れの焚き火体験','Setouchi bonfire at dusk'],p:['3,500円/人','¥3,500 each'],s:Y,d:['約60分','60 min'],t:['16:00'],sun:1,cut:[1,'17:00'],x:['夕焼けに染まる海を眺めながら、焚き火を囲みます。','Gather around a fire as the sea turns to dusk.'],i:['マシュマロ','Marshmallows'],o:['ほかのお客さまとご一緒になることがあります。貸切は1グループ3,000円の追加です。','You may share with other guests. A private session is ¥3,000 extra per group.']},
+{id:'fishing',c:'sea',n:['漁船に乗って釣り体験','Fishing on a local boat'],p:['29,500円〜','From ¥29,500'],s:Y,d:['120〜360分','120–360 min'],t:H(9,13),cut:[2,'17:00'],x:['地元の漁師さんの船で、長年の経験で知る釣り場へ向かいます。','Head out with a local fisherman to the spots he knows best.'],i:['竿、釣り餌、グローブ、水','Rod, bait, gloves and water'],o:['料金は人数とスタッフの同行で変わります。','Price depends on group size and staff.']},
+{id:'trek',c:'sea',n:['瀬戸内海を一望できる低山トレッキング（白滝山）','Mt. Shirataki trek'],p:['9,500円/人','¥9,500 each'],s:['10月〜5月','October to May'],m:[10,11,12,1,2,3,4,5],min:2,d:['約150分','150 min'],t:['09:00','13:00'],cut:[2,'17:00'],x:['因島の標高226mの白滝山へ。遮るもののない山頂から、多島美を見渡します。','Climb 226 m Mt. Shirataki on Innoshima for an open view across the islands.'],o:['10歳以上の方におすすめです。','Recommended for ages 10 and over.']},
+{id:'onomichi',c:'sea culture',n:['地元ガイド たつき と巡る尾道探検ツアー','Onomichi discovery tour'],p:['1グループ 35,000円（4名まで）','¥35,000 per group (up to 4)'],s:Y,d:['10:15〜15:45','10:15–15:45'],t:['10:15'],cut:[1,'17:00'],x:['細い路地や石段をたどり、御袖天満宮や千光寺山の展望台へ。','Follow narrow lanes and stone steps to Misode Tenmangu and the Senkoji lookout.'],i:['ロープウェイ片道、送迎','One-way ropeway ticket and transfer'],o:['坂道や石段を長く歩きます。歩きやすい靴でお越しください。飲食代は別です。','Expect long slopes and steps, so wear comfortable shoes. Food is not included.']}];
+const BIKES=[['Jetter S','電動スポーツ　145〜180cm','E-sport, 145–180cm','','jetter'],['Jetter L','電動スポーツ　155〜185cm','E-sport, 155–185cm','','jetter'],['GIANT','電動スポーツ　185〜200cm','E-sport, 185–200cm','','giant'],['おのチャリ','カゴ付き電動自転車','E-bike with basket','Onochari','onochari'],['Nagi','ミニベロ','Small-wheel bike','','nagi'],['BMX','小回りのきく街乗り向け','Nimble, for riding in town','','bmx'],['A-1','マウンテンバイク','Mountain bike','','a1'],['A-1 Kids','子供用','For children','','a1kids'],['その他（チャイルドシート付）','お子さまを乗せる方に。手配して確認します','We will check and arrange one','Bike with child seat']];
+const PLANS=[['3時間','3 hours'],['1日','1 day'],['未定','Not sure']];
+const STAYS=['SOIL Setoda','Azumi Setoda',['ほかの宿','Elsewhere'],['日帰り','Day trip']];
+const ZONES=[['午前','Morning'],['午後','Afternoon']];
+let S={lang:'ja',step:1,cat:'all',tour:'',date:'',dateOpen:false,peopleOpen:false,time:'',plan:'',bikes:{},adult:2,kid:0,name:'',email:'',tel:'',height:'',stay:'',memo:''};
+const L=()=>S.lang==='en'?1:0,t=k=>T[S.lang][k],tour=()=>TOURS.find(x=>x.id===S.tour);
+const pair=v=>Array.isArray(v)?v:[v,v];
+const jst=()=>new Date(new Intl.DateTimeFormat('sv',{timeZone:'Asia/Tokyo',dateStyle:'short',timeStyle:'medium'}).format(new Date()).replace(' ','T')+'Z');
+function minDate(x){const c=x?x.cut:[1,'17:00'],n=jst(),late=n.toISOString().slice(11,16)>c[1];n.setUTCDate(n.getUTCDate()+c[0]+(late?1:0));return n.toISOString().slice(0,10);}
+const showDate=d=>d?new Intl.DateTimeFormat(L()?'en-GB':'ja-JP',{dateStyle:L()?'full':'long',timeZone:'UTC',...(L()?{}:{dateStyle:undefined,year:'numeric',month:'long',day:'numeric',weekday:'short'})}).format(new Date(d+'T00:00Z')):'';
+const chip=(name,val,label,i)=>`<label class="chip"><input type="radio" name="${name}" id="${name}-${i}" value="${esc(val)}" ${S[name]===val?'checked':''}><span>${esc(label)}</span></label>`;
+const count=(key,label,sub,n,min,i,img)=>`<div class="count${n?' is-active':''}">${img?`<img src="img/bike-${img}.jpg" width="480" height="360" alt="">`:''}<div class="count_text">${esc(label)}${sub?`<small>${esc(sub)}</small>`:''}</div><div class="count_ctl"><button type="button" id="dec-${i}" data-key="${esc(key)}" data-by="-1" aria-label="${esc(label)} ${t('minus')}" ${n<=min?'disabled':''}>−</button><output>${n}</output><button type="button" id="inc-${i}" data-key="${esc(key)}" data-by="1" aria-label="${esc(label)} ${t('plus')}" ${n>=20?'disabled':''}>＋</button></div></div>`;
+function cards(){
+  $('.js_filter').innerHTML=CAT.map(c=>`<button type="button" id="cat-${c[0]}" data-cat="${c[0]}" aria-pressed="${S.cat===c[0]}">${c[1+L()]}</button>`).join('');
+  $('.js_cards').innerHTML=TOURS.filter(x=>S.cat==='all'||x.c.split(' ').includes(S.cat)).map(x=>`<label class="m_card"><input type="radio" name="tour" id="tour-${x.id}" value="${x.id}" ${S.tour===x.id?'checked':''}><div class="m_card_photo"><img src="img/${x.id}.jpg" width="840" height="560" loading="lazy" alt="">${x.m?`<span class="m_card_season">${x.s[L()]}</span>`:''}<span class="m_card_check"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="#08344a" stroke-width="2.6"/></svg></span></div><h3>${x.n[L()]}</h3><p>${x.p[L()].replace('／','<br>').replace(' / ','<br>')}</p><p>${x.d[L()]}</p></label>`).join('');
+}
+function counts(){
+  $('.js_people').hidden=S.peopleOpen;
+  $('.js_people').innerHTML=count('adult',t('adult'),'',S.adult,0,'adult')+count('kid',t('kid'),'',S.kid,0,'kid');
+  $('.js_bikes').innerHTML=BIKES.map((b,i)=>count('b:'+b[0],L()&&b[3]||b[0],b[1+L()],S.bikes[b[0]]||0,0,'b'+i,b[4])).join('');
+  const n=S.adult+S.kid,x=tour();
+  $('.js_people-note').textContent=S.peopleOpen?'':[x&&x.min?t('min2'):'',x&&x.id!=='rental'&&n>4?t('over'):''].filter(Boolean).join(' ');
+}
+function plan(){
+  const x=tour(),l=L(),rental=x&&x.id==='rental';
+  $('.js_tour').hidden=!x;
+  if(x){const rows=[['lSeason',x.s[l][0].toUpperCase()+x.s[l].slice(1)],['lTime',x.d[l]],['lPrice',x.p[l].replace('／','\n').replace(' / ','\n')],['lInc',x.i&&x.i[l]],['lCut',t('cut')(...x.cut)],['lNote',x.o&&x.o[l]]].filter(r=>r[1]);
+  $('.js_tour').innerHTML=`<img src="img/${x.id}.jpg" width="840" height="472" alt=""><div class="tour_body"><h3>${x.n[l]}</h3><p>${x.x[l]}</p><dl>${rows.map(r=>`<dt>${t(r[0])}</dt><dd>${r[1]}</dd>`).join('')}</dl><button type="button" id="change">${t('change')}</button></div>`;}
+  $$('.js_rental').forEach(e=>e.hidden=!rental);
+  const ts=x&&x.t?x.t:null;
+  const opts=ts?ts.map(v=>[v,v.replace(/^0/,'')]):ZONES.map(z=>[z[0],z[l]]);
+  $('.js_times').innerHTML=opts.concat([['未定',t('any')]]).map((o,i)=>chip('time',o[0],o[1],i)).join('');
+  $('.js_times').closest('fieldset').hidden=!!(ts&&!ts.length);
+  $('.js_time-note').textContent=x&&x.sun?t('sunTime'):'';
+  $('.js_plans').innerHTML=PLANS.map((p,i)=>chip('plan',p[0],p[l],i)).join('');
+  $('#date').min=minDate(x);
+  $('#date').disabled=S.dateOpen;$('#dateOpen').checked=S.dateOpen;$('#peopleOpen').checked=S.peopleOpen;
+  $('#date-note').textContent=S.dateOpen?t('openNote'):x?[t('lCut')+(l?': ':'：')+t('cut')(...x.cut),x.sun&&!x.t.length?t('sunTime'):''].filter(Boolean).join(l?'. ':'。'):'';
+  counts();
+}
+// 予約一覧に入れる形。キーは管理ツールの inquiryRecord_ が読む質問名と同じ
+function payload(){
+  const x=tour(),r=x&&x.id==='rental',b=Object.entries(S.bikes).filter(e=>e[1]);
+  const o={'アクティビティ':x?(r?'レンタサイクル':x.n[0]):'未定','ご希望日':S.dateOpen?'':S.date,'参加人数（大人）':S.peopleOpen?'未定':S.adult+'名','参加人数（お子さま）':S.peopleOpen?'未定':S.kid+'名','氏名':S.name.trim(),'メールアドレス':S.email.trim(),'電話番号':S.tel.trim(),'ご宿泊':S.stay,'言語':S.lang==='en'?'英語':'日本語'};
+  if(/^\d/.test(S.time))o['ご希望の開始時間（目安）']=S.time;else if(S.time)o['ご希望の時間帯']=S.time;
+  let memo=S.memo.trim();
+  if(r){o['プラン（予定）']=S.plan||'未定';o['ご希望の自転車']=b.map(e=>e[0]);o['台数（予定）']=b.length?b.reduce((a,e)=>a+e[1],0)+'台':'';o['ご利用になる方の身長']=S.height.trim();if(b.length)o['自転車についてのご質問・ご要望']=b.map(e=>e[0]+'×'+e[1]).join('、');}
+  o['ご質問・ご要望']=memo;return o;
+}
+function review(){
+  const x=tour(),l=L(),lab=(list,v)=>{const f=list.map(pair).find(p=>p[0]===v);return f?f[l]:v;};
+  const n=[[S.adult,'adult'],[S.kid,'kid']].filter(a=>a[0]).map(a=>l?`${t(a[1])}: ${a[0]}`:`${t(a[1])}${a[0]}名`).join(l?', ':'、');
+  const b=BIKES.filter(q=>S.bikes[q[0]]).map(q=>`${l&&q[3]||q[0]} × ${S.bikes[q[0]]}`).join('\n'),r=x&&x.id==='rental';
+  const rows=[['exp',x?x.n[l]:t('any')],['date',S.dateOpen?t('any'):showDate(S.date)],['time',/^\d/.test(S.time)?S.time.replace(/^0/,''):S.time==='未定'?t('any'):lab(ZONES,S.time)],['plan',r&&lab(PLANS,S.plan)],['bikes',r&&b],['height',r&&S.height],['people',S.peopleOpen?t('any'):n],['name',S.name],['email',S.email],['tel',S.tel],['stay',lab(STAYS,S.stay)],['memo',S.memo]].filter(q=>q[1]);
+  $('.js_review').innerHTML=rows.map(q=>`<div><dt>${t(q[0])}</dt><dd>${esc(q[1])}</dd></div>`).join('');
+}
+function bar(){
+  const x=tour();$('.js_bar').hidden=S.step>4;$('#back').hidden=S.step===1;
+  $('.js_pick').textContent=S.step===1?(x?x.n[L()]:t('pickNone')):'';
+  $('#next').textContent=S.step===4?t('send'):S.step===3?t('check'):t('next');$('#next').disabled=S.step===1&&!x;
+}
+function render(){
+  document.documentElement.lang=S.lang;
+  $$('[data-t]').forEach(e=>{e.innerHTML=t(e.dataset.t);});
+  $$('.js_lang').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
+  $$('.steps li').forEach((e,i)=>{if(Math.min(S.step,3)===i+1)e.setAttribute('aria-current','step');else e.removeAttribute('aria-current');});
+  $$('.js_step').forEach((e,i)=>{e.hidden=S.step!==i+1;});
+  ['date','height','name','email','tel','memo'].forEach(k=>{$('#'+k).value=S[k];});
+  $('#height').placeholder=t('heightPh');
+  $('.js_stays').innerHTML=STAYS.map(pair).map((s,i)=>chip('stay',s[0],s[L()],i)).join('');
+  $('.js_done-title').textContent=t(ENDPOINT?'liveT':'doneT');$('.js_done-text').textContent=t(ENDPOINT?'liveP':'doneP');
+  cards();plan();if(S.step===4)review();bar();
+}
+function err(id,msg){const f=$('#'+id),e=$('#'+id+'-error');e.textContent=msg||'';if(f)f.setAttribute('aria-invalid',!!msg);return msg?(f||e):null;}
+function dateError(){const x=tour();if(S.dateOpen)return'';if(!S.date)return t('eDate');if(S.date<minDate(x))return t('eSoon');const mo=+S.date.slice(5,7);if(x&&x.m&&(!x.m.includes(mo)||x.id==='winery'&&mo===8&&+S.date.slice(8)>15))return t('eSeason')(x.s[L()]);return'';}
+function valid(){
+  let bad=[];
+  if(S.step===2)bad=[err('date',dateError()),err('people',S.peopleOpen||S.adult+S.kid?'':t('ePeople'))];
+  if(S.step===3)bad=[err('name',S.name.trim()?'':t('eName')),err('email',/^\S+@\S+\.\S+$/.test(S.email.trim())?'':t('eEmail'))];
+  const f=bad.find(Boolean);if(f){f.scrollIntoView({block:'center'});if(f.focus)f.focus({preventScroll:true});}return!f;
+}
+function go(n){S.step=n;['date','people','name','email'].forEach(k=>err(k,''));render();$('.steps').scrollIntoView();const h=$(`#step-${n} h2[tabindex]`);if(h)h.focus({preventScroll:true});save();}
+const save=()=>window.claude?.hot?.snapshot?.(()=>S);
+async function send(){
+  if(!ENDPOINT)return go(5);
+  $('#next').disabled=true;$('#send-error').textContent='';
+  try{const r=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(payload())});if(!r.ok)throw 0;go(5);}catch(e){$('#send-error').textContent=t('eSend');$('#next').disabled=false;}
+}
+$('#form').addEventListener('submit',e=>{e.preventDefault();if(S.step===1&&!S.tour)return;if(!valid())return;S.step===4?send():go(S.step+1);});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.lang){S.lang=b.dataset.lang;render();}
+  else if(b.dataset.cat){S.cat=b.dataset.cat;cards();$('#cat-'+S.cat).focus();}
+  else if(b.dataset.key){const k=b.dataset.key,by=+b.dataset.by,id=b.id;if(k.startsWith('b:')){const n=k.slice(2);S.bikes[n]=Math.max(0,(S.bikes[n]||0)+by);}else S[k]=Math.max(0,S[k]+by);counts();err('people','');const f=$('#'+id);(f.disabled?f.parentNode.querySelector('button:not(:disabled)'):f).focus();}
+  else if(b.id==='undecided'){S.tour='';S.time='';go(2);}
+  else if(b.id==='change')go(1);
+  else if(b.id==='back')go(S.step-1);
+  else if(b.id==='restart'){S={...S,tour:'',date:'',dateOpen:false,peopleOpen:false,time:'',plan:'',bikes:{},adult:2,kid:0,name:'',email:'',tel:'',height:'',stay:'',memo:''};go(1);}
+  save();});
+$('#form').addEventListener('input',e=>{const x=e.target;
+  if(x.name==='tour'){S.tour=x.value;S.time='';bar();plan();}
+  else if(x.type==='checkbox'){S[x.id]=x.checked;err(x.id==='dateOpen'?'date':'people','');plan();}
+  else if(x.type==='radio')S[x.name]=x.value;else if(x.id in S)S[x.id]=x.value;
+  if(x.id==='date')err('date',S.date?dateError():'');else if(x.id==='name'||x.id==='email')err(x.id,'');
+  save();});
+const start=d=>{if(d&&d.step)S={...S,...d};render();};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}</script>
+</body></html>
