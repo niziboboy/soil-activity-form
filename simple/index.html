@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>SOIL Setoda アクティビティ問い合わせ</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans&family=Noto+Sans+JP:wght@400;500&display=swap">
+<style>
+/* 見た目は soilis.co/setoda に合わせる：白・#1e1e1e・黄 #fee589、太字を使わない、下線のリンク、角丸なし */
+@font-face{font-family:"Beatrice Local";src:local("Beatrice"),local("Beatrice-Regular")}
+:root{--ink-color:#1e1e1e;--sub-color:#5c5c5c;--line-color:#1e1e1e;--primary-color:#fee589;--error-color:#b3261e;--z-index-bar:10}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding:24px 0 110px}
+body{margin:0;background:#fff;color:var(--ink-color);color-scheme:light;font:16px/1.8 "Beatrice Local","Instrument Sans","Noto Sans JP",sans-serif;font-weight:400;letter-spacing:.04em}
+h1,h2,p,fieldset,ul{margin:0;padding:0;border:0}
+h1,h2,legend{font-weight:400;font-size:20px;line-height:1.4;letter-spacing:.05em}
+a{color:inherit;text-underline-offset:4px}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink-color);outline-offset:3px}
+.proto{background:var(--ink-color);color:#fff;font-size:13px;padding:8px 24px}
+.head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px}
+.head_brand{font-size:20px}
+.head_lang button{min-height:44px;padding:0 6px;border:0;background:none;color:var(--sub-color)}
+.head_lang [aria-pressed=true]{color:var(--ink-color);text-decoration:underline;text-underline-offset:4px}
+main{padding:24px 24px 160px;display:grid;gap:40px}
+.lead p{margin-top:16px}
+.notice{background:var(--primary-color);padding:14px 16px;font-size:15px;line-height:1.7}
+.lead .notice{margin-top:24px}
+form{display:grid;gap:56px}
+.sec{border-top:1px solid var(--line-color);padding-top:16px;display:grid;gap:28px}
+.field>label:not(.check),.field legend,.field_label{display:block;font-size:16px;margin-bottom:8px;padding:0}
+.req,.opt{font-size:13px;color:var(--sub-color);margin-left:8px}
+.field input:not([type=radio],[type=checkbox]),.field select,.field textarea{width:100%;min-height:52px;padding:12px;border:1px solid var(--line-color);border-radius:0;background:#fff;font-size:16px;-webkit-appearance:none;appearance:none}
+.field select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231e1e1e'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:40px;text-overflow:ellipsis}
+.field textarea{min-height:120px;display:block}
+.field input:disabled{background:#f2f2f2;color:var(--sub-color)}
+[aria-invalid=true]{outline:2px solid var(--error-color)}
+.error{color:var(--error-color);font-size:14px;margin-top:6px}.error:empty{display:none}
+.note{font-size:14px;color:var(--sub-color);margin-top:8px}
+.link{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:4px;text-align:left}
+.checks{display:grid}
+.check{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;line-height:1.5}
+.field>.check{margin-top:8px}
+.check input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--ink-color)}
+.row{display:flex;flex-wrap:wrap;column-gap:24px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bikes{list-style:none}
+.bikes li{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #d0d0d0;line-height:1.6}
+.bikes small{display:block;font-size:14px;color:var(--sub-color)}
+.bar{position:fixed;z-index:var(--z-index-bar);left:0;right:0;bottom:0;background:var(--primary-color);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 24px max(14px,env(safe-area-inset-bottom))}
+.bar p{font-size:13px;line-height:1.5}
+.bar button{flex:none;border:0;background:none;padding:6px 0;font-size:26px;line-height:1.3;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.bar button:disabled{color:var(--sub-color)}
+.done{max-width:640px;display:grid;gap:24px}
+@media(min-width:768px){main{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px}.lead{position:sticky;top:24px;align-self:start}form{max-width:640px}.bar button{font-size:32px}.bar p{font-size:15px}}
+@media(min-width:1080px){main{grid-template-columns:minmax(0,1fr) minmax(0,3fr)}}
+</style></head><body>
+<p class="proto js_proto" data-t="proto"></p>
+<header class="head"><a class="head_brand" href="https://soilis.co/setoda/">SOIL Setoda</a><div class="head_lang"><button type="button" class="js_lang" data-lang="en" id="lang-en">EN</button><button type="button" class="js_lang" data-lang="ja" id="lang-ja">JP</button></div></header>
+<main class="js_main">
+<div class="lead"><h1 data-t="title"></h1><p data-t="lead"></p><p class="notice" data-t="notice"></p></div>
+<form id="form" novalidate>
+<section class="sec">
+  <h2 data-t="secTour"></h2>
+  <div class="field"><label for="tour" data-t="tour"></label><select id="tour"></select><p class="js_web"></p></div>
+  <div class="js_rental field" hidden><span class="field_label" data-t="bikes"></span><p class="note" style="margin:0 0 8px"><a href="https://soilis.co/setoda/activities/22/" target="_blank" rel="noopener" data-t="bikeWeb"></a></p><ul class="bikes js_bikes"></ul></div>
+  <fieldset class="js_rental field" hidden><legend data-t="plan"></legend><div class="row js_plans"></div></fieldset>
+  <div class="js_rental field" hidden><label for="height" data-t="height"></label><input id="height" autocomplete="off"></div>
+  <div class="field"><button type="button" class="link" id="more" data-t="more"></button><fieldset class="js_extras" hidden><legend data-t="extra"></legend><div class="checks js_extra-list"></div></fieldset></div>
+</section>
+<section class="sec">
+  <h2 data-t="secDate"></h2>
+  <p class="note" style="margin:-16px 0 0" data-t="dateHint"></p>
+  <div class="field"><label for="date"><span data-t="date"></span></label><input type="date" id="date" aria-describedby="date-error"><label class="check"><input type="checkbox" id="dateOpen"><span data-t="open"></span></label><p class="error" id="date-error" role="alert"></p></div>
+  <fieldset class="field"><legend data-t="zone"></legend><div class="row js_zones"></div></fieldset>
+  <div class="field"><div class="pair"><div class="field"><label for="adult" data-t="adult"></label><select id="adult"></select></div><div class="field"><label for="kid" data-t="kid"></label><select id="kid"></select></div></div></div>
+</section>
+<section class="sec">
+  <h2 data-t="secContact"></h2>
+  <div class="field"><label for="name"><span data-t="name"></span><span class="req" data-t="req"></span></label><input id="name" autocomplete="name" aria-describedby="name-error"><p class="error" id="name-error" role="alert"></p></div>
+  <div class="field"><label for="email"><span data-t="email"></span><span class="req" data-t="req"></span></label><input id="email" type="email" inputmode="email" autocomplete="email" aria-describedby="email-error"><p class="error" id="email-error" role="alert"></p><p class="note" data-t="emailNote"></p></div>
+  <div class="field"><label for="tel" data-t="tel"></label><input id="tel" type="tel" autocomplete="tel"></div>
+  <div class="field"><label for="memo" data-t="memo"></label><textarea id="memo"></textarea></div>
+  <p class="notice" data-t="policy"></p>
+  <p class="error" id="send-error" role="alert"></p>
+</section>
+</form>
+</main>
+<main class="js_done" hidden><div class="done"><h1 tabindex="-1" data-t="doneTitle"></h1><p class="notice" data-t="doneText"></p><p><a href="https://soilis.co/setoda/#activities" data-t="toWeb"></a></p></div></main>
+<div class="bar js_bar"><p data-t="barNote"></p><button type="submit" form="form" id="send" data-t="send"></button></div>
+
+<script>{
+// 本番でつなぐとき：受け取り側のURLを入れる。空のあいだは送信せず、上に「試作」の帯を出す
+const ENDPOINT='';
+// ここが管理するのは体験の「名前」だけ。料金・時期・写真・説明はウェブ側が正。
+// 番号はウェブの体験ページの番号（soilis.co/setoda/activities/番号/）。ウェブから「このページ#番号」で開くと選んだ状態になる（英語は #番号-en）
+const TOURS=[
+['サイクリング','Cycling',[[22,'しまなみを巡る「レンタサイクル」','Shimanami Cycling: Rent and Ride'],[26,'多々羅大橋を渡るサイクリングツアー','Tatara Bridge Cycling Tour'],[25,'大山祇神社サイクリングツアー','Oyamazumi Shrine Cycling Tour'],[39,'レモン収穫サイクリングツアー','Lemon Harvest Cycling Tour']]],
+['収穫','Farm & Harvest',[[29,'レモン収穫体験','Lemon Harvest Experience']]],
+['神社・文化','Culture & Heritage',[[35,'しおまち散歩','Shiomachi Stroll'],[30,'大山祇神社参拝と大三島みんなのワイナリー醸造所見学','Visit Oyamazumi Shrine & Winery Brewery Tour'],[31,'朝の向上寺 座禅体験','Zen Meditation Experience at Kojyo-ji Temple']]],
+['海・アウトドア','Sea & Outdoor',[[38,'SUP体験','Stand-up Paddleboarding Experience'],[37,'サンセットSUP','Sunset SUP'],[36,'サンセットクルーズ','Sunset Cruise'],[34,'瀬戸内夕暮れの焚き火体験','Setouchi Bonfire Experience'],[33,'地元ガイド たつき と巡る尾道探検ツアー','Onomichi Panorama Hiking & Discovery Tour'],[32,'漁船に乗って釣り体験','Fishing Experience on a Local Boat'],[40,'瀬戸内海を一望できる低山トレッキング（白滝山）','Low-Altitude Trekking, Mt. Shirataki']]]];
+// 車種, 種類（日・英）, 身長, 3時間, 1日（Bike Rentals.pdf 2026-12-23版。ウェブの車種ページに載ったら、身長と料金はここから消してよい）
+const BIKES=[['Jetter S','電動スポーツ','E-sport','145〜180cm',4000,5000],['Jetter L','電動スポーツ','E-sport','155〜185cm',4000,5000],['GIANT','電動スポーツ','E-sport','185〜200cm',5000,9000],['おのチャリ','カゴ付き電動','E-bike with basket','140〜175cm',3000,4000,'Onochari'],['Nagi','ミニベロ','Small-wheel bike','150〜175cm',2000,3000],['BMX','街乗り向け','For riding in town','140〜175cm',2000,3000],['A-1','マウンテンバイク','Mountain bike','160〜185cm',2500,3500],['A-1 Kids','子供用','For children','115〜140cm',1000,1000],['その他（チャイルドシート付）','手配して確認します','We will check and arrange one','','','','Bike with child seat']];
+const T={
+ja:{proto:'試作です。送信しても、まだどこにも届きません。',title:'アクティビティ<br>お問い合わせ',lead:'体験の内容・料金・写真は、<a href="https://soilis.co/setoda/#activities" target="_blank" rel="noopener">ウェブサイト</a>をご覧ください。',notice:'こちらはお問い合わせフォームです。<br>送信しただけでは、予約は確定しません。空きを確認して、スタッフから折り返しご連絡します。',secTour:'気になる体験',tour:'体験',none:'未定・質問だけしたい',web:'この体験をウェブサイトで見る',bikes:'自転車と台数',bikeWeb:'自転車の写真をウェブサイトで見る',plan:'プラン',height:'乗る方の身長',more:'ほかにも気になる体験がある',extra:'ほかに気になる体験',secDate:'ご希望の日時と人数',dateHint:'ご希望をうかがうものです。この時点では、予約は確定しません。',date:'ご希望日',open:'未定',zone:'時間帯',adult:'大人',kid:'お子さま',secContact:'ご連絡先',req:'必須',name:'お名前',email:'メールアドレス',emailNote:'折り返しのご連絡に使います。',tel:'電話番号',memo:'ご質問・ご要望',policy:'まだ予約は確定しません。<br>スタッフからの折り返しのご連絡で、空きと内容を確認してから確定します。催行側の都合や天候により、中止になることがあります。',barNote:'予約の確定ではなく、<br>お問い合わせです',send:'問い合わせる',doneTitle:ENDPOINT?'お問い合わせを受け付けました':'試作の送信まで進みました',doneText:ENDPOINT?'まだ予約は確定していません。<br>空きを確認して、スタッフから折り返しご連絡します。':'本番では、ここに「まだ予約は確定していません。空きを確認して、スタッフから折り返しご連絡します」と出ます。今は、どこにも送っていません。',toWeb:'ウェブサイトに戻る',pick:'選択してください',h3:'3時間',d1:'1日',p:'名',u:'台',eDate:'今日より後の日を選んでください',eName:'お名前を入れてください',eEmail:'メールアドレスをご確認ください',eSend:'送信できませんでした。時間をおいてもう一度お試しいただくか、お電話（0845-25-6111）ください。'},
+en:{proto:'Prototype. Nothing you submit is sent anywhere yet.',title:'Activity inquiry',lead:'For details, prices and photos, please see <a href="https://soilis.co/setoda/#activities" target="_blank" rel="noopener">our website</a>.',notice:'This is an inquiry form.<br>Sending it does not confirm a booking. Our staff will check availability and get back to you.',secTour:'What interests you',tour:'Activity',none:'Not decided, or just a question',web:'See this activity on our website',bikes:'Bikes',bikeWeb:'See photos of the bikes on our website',plan:'Rental length',height:'Height of each rider',more:'I am interested in other activities too',extra:'Also interested in',secDate:'Preferred date and group',dateHint:'This only tells us your preference. It does not confirm a booking.',date:'Preferred date',open:'Not decided',zone:'Time of day',adult:'Adults',kid:'Children',secContact:'Contact',req:'Required',name:'Full name',email:'Email',emailNote:'We will use this to get back to you.',tel:'Phone number',memo:'Questions or requests',policy:'Your booking is not confirmed yet.<br>It is confirmed only after our staff get back to you and check availability and details with you. Activities may be cancelled due to weather or operational reasons.',barNote:'This is an inquiry,<br>not a confirmed booking',send:'Send inquiry',doneTitle:ENDPOINT?'We have received your inquiry':'You reached the end of the prototype',doneText:ENDPOINT?'Your booking is not confirmed yet.<br>Our staff will check availability and get back to you.':'In the live version, guests are told here that the booking is not confirmed yet and that our staff will get back to them. Nothing was sent.',toWeb:'Back to our website',pick:'Please choose',h3:'3 hours',d1:'1 day',p:'',u:'',eDate:'Please choose a date after today',eName:'Please enter your name',eEmail:'Please check your email address',eSend:'We could not send your inquiry. Please try again later or call us on 0845-25-6111.'}};
+const ZONES=[['午前','Morning'],['午後','Afternoon'],['夕方','Evening'],['未定','Not decided']],PLANS=[['3時間','3 hours'],['1日','1 day'],['未定','Not decided']];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let lang='ja',more=false;
+const all=TOURS.flatMap(g=>g[2]),V=id=>$('#'+id).value.trim(),picked=n=>($(`[name=${n}]:checked`)||{}).value||'';
+const today=()=>new Intl.DateTimeFormat('sv',{timeZone:'Asia/Tokyo'}).format(new Date());
+const nums=(n,u,from,open)=>(open?`<option value="未定">${T[lang].open}</option>`:'')+Array.from({length:n},(_,i)=>`<option value="${i+from}">${i+from}${u}</option>`).join('');
+const radios=(n,list)=>list.map((o,i)=>`<label class="check"><input type="radio" name="${n}" id="${n}-${i}" value="${o[0]}"><span>${o[lang==='en'?1:0]}</span></label>`).join('');
+function draw(){
+  const t=T[lang],l=lang==='en'?1:0,keep={},ck=$$('main input:checked').map(e=>e.id);
+  $$('main select').forEach(e=>{keep[e.id]=e.value;});
+  document.documentElement.lang=lang;
+  $$('[data-t]').forEach(e=>{e.innerHTML=t[e.dataset.t];});
+  $$('.js_lang').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  $('.js_proto').hidden=!!ENDPOINT;
+  $('#tour').innerHTML=`<option value="">${t.none}</option>`+TOURS.map(g=>`<optgroup label="${g[l]}">${g[2].map(x=>`<option value="${x[0]}">${x[1+l]}</option>`).join('')}</optgroup>`).join('');
+  $('.js_extra-list').innerHTML=all.map(x=>`<label class="check" data-n="${x[0]}"><input type="checkbox" name="extra" id="extra-${x[0]}" value="${x[0]}"><span>${x[1+l]}</span></label>`).join('');
+  $('.js_bikes').innerHTML=BIKES.map((b,i)=>`<li><label for="bike-${i}">${l&&b[6]||b[0]}<small>${b[1+l]}${b[3]?'　'+(l?b[3].replace('〜','–'):b[3]):''}</small>${b[4]?`<small>${t.h3} ¥${b[4].toLocaleString('en-US')} / ${t.d1} ¥${b[5].toLocaleString('en-US')}</small>`:''}</label><select id="bike-${i}">${nums(11,t.u,0)}</select></li>`).join('');
+  $('.js_plans').innerHTML=radios('plan',PLANS);$('.js_zones').innerHTML=radios('zone',ZONES);
+  $('#adult').innerHTML=nums(20,t.p,1,true);$('#kid').innerHTML=nums(11,t.p,0,true);
+  Object.keys(keep).forEach(id=>{if(keep[id]!=='')$('#'+id).value=keep[id];});
+  ck.forEach(id=>{const e=$('#'+id);if(e)e.checked=true;});
+  sync();
+}
+function sync(){
+  const id=$('#tour').value,t=T[lang];
+  $$('.js_rental').forEach(e=>{e.hidden=id!=='22';});
+  $('.js_web').innerHTML=id&&id!=='22'?`<a class="link" href="https://soilis.co/setoda/activities/${id}/" target="_blank" rel="noopener">${t.web}</a>`:'';
+  $$('.js_extra-list .check').forEach(e=>{e.hidden=e.dataset.n===id;if(e.hidden)e.firstElementChild.checked=false;});
+  $('#more').hidden=more;$('.js_extras').hidden=!more;
+  $('#date').disabled=$('#dateOpen').checked;$('#date').min=today();
+}
+// キーは管理ツールの inquiryRecord_ が読む質問名と同じ
+function payload(){
+  const x=all.find(q=>q[0]===+$('#tour').value),r=x&&x[0]===22,un=v=>v==='未定'?v:v+'名';
+  const ex=$$('[name=extra]:checked').map(e=>all.find(q=>q[0]===+e.value)[1]);
+  const o={'アクティビティ':x?(r?'レンタサイクル':x[1]):'未定','ご希望日':$('#dateOpen').checked?'':V('date'),'ご希望の時間帯':picked('zone'),'参加人数（大人）':un(V('adult')),'参加人数（お子さま）':un(V('kid')),'氏名':V('name'),'メールアドレス':V('email'),'電話番号':V('tel'),'言語':lang==='en'?'英語':'日本語'};
+  if(r){const b=BIKES.map((q,i)=>[q[0],+$('#bike-'+i).value]).filter(q=>q[1]);o['プラン（予定）']=picked('plan')||'未定';o['ご希望の自転車']=b.map(q=>q[0]);o['台数（予定）']=b.length?b.reduce((a,q)=>a+q[1],0)+'台':'';o['ご利用になる方の身長']=V('height');if(b.length)o['自転車についてのご質問・ご要望']=b.map(q=>q.join('×')).join('、');}
+  o['ご質問・ご要望']=[ex.length?'ほかに気になる体験：'+ex.join('、'):'',V('memo')].filter(Boolean).join('\n');
+  return o;
+}
+function err(id,m){$('#'+id+'-error').textContent=m;$('#'+id).setAttribute('aria-invalid',!!m);return m?$('#'+id):null;}
+async function send(e){
+  e.preventDefault();const t=T[lang],d=V('date');
+  const bad=[err('date',!$('#dateOpen').checked&&d&&d<today()?t.eDate:''),err('name',V('name')?'':t.eName),err('email',/^\S+@\S+\.\S+$/.test(V('email'))?'':t.eEmail)].find(Boolean);
+  if(bad){bad.focus();return;}
+  if(ENDPOINT){$('#send').disabled=true;$('#send-error').textContent='';
+    try{const r=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(payload())});if(!r.ok)throw 0;}
+    catch(x){$('#send-error').textContent=t.eSend;$('#send').disabled=false;$('#send-error').scrollIntoView({block:'center'});return;}}
+  $('.js_main').hidden=true;$('.js_bar').hidden=true;$('.js_done').hidden=false;scrollTo(0,0);$('.js_done h1').focus();
+}
+function fromHash(){const m=location.hash.match(/^#(\d+)(-en)?$/);if(!m)return;if(m[2])lang='en';draw();if(all.some(x=>x[0]===+m[1]))$('#tour').value=m[1];sync();}
+$('#form').addEventListener('submit',send);
+$('#form').addEventListener('input',e=>{sync();if(['date','name','email'].includes(e.target.id))err(e.target.id,'');if(e.target.id==='dateOpen')err('date','');});
+$('#more').addEventListener('click',()=>{more=true;sync();$('.js_extra-list .check:not([hidden]) input').focus();});
+$$('.js_lang').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;draw();}));
+addEventListener('hashchange',fromHash);
+draw();$('#kid').value='0';$('#adult').value='2';fromHash();
+}</script>
+</body></html>
