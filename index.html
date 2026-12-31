@@ -4,14 +4,17 @@
 <meta name="claude:search" content="SOIL Setoda のアクティビティお問い合わせフォームのデザイン試作。写真のカードから体験を選び、日時と人数、連絡先を入れて確認まで進む。日本語と英語を切り替えられる予約フォーム。海の青とレモン色のスマホ向けページ。">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
 <style>
-@font-face{font-family:"Staple Reply";src:local("Reply"),local("Reply-Regular")}
-:root{--primary-color:#0d4a63;--deep-color:#08344a;--accent-color:#ffd93b;--ink-color:#12262e;--sub-color:#4d636c;--line-color:#c9d6da;--bg-color:#fff;--field-color:#eef5f6;--error-color:#b3261e;--content-width:1080px;--z-index-bar:10;
---f-body:"Staple Reply","Source Han Sans JP","Source Han Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif}
+/* SOIL Visual Identity（soil_VI_R5.pdf）に合わせる：瀬戸田は Lemon・Port＋共通4色。英字 Beatrice（見出しMedium・本文Regular）、日本語 Zen Kaku Gothic New（見出しBold・本文Medium） */
+/* Beatrice は商用書体なので配信しない。入っているPCではBeatrice、ないときは Instrument Sans */
+@font-face{font-family:"Beatrice Local";font-weight:400 500;src:local("Beatrice Regular"),local("Beatrice-Regular"),local("Beatrice")}
+@font-face{font-family:"Beatrice Local";font-weight:600 700;src:local("Beatrice Medium"),local("Beatrice-Medium")}
+:root{--primary-color:#406c70;--deep-color:#0c344f;--accent-color:#fee589;--ink-color:#0c344f;--sub-color:#0c344f;--line-color:#7c706266;--bg-color:#f9f6f1;--field-color:#fff;--error-color:#b3261e;--content-width:1080px;--z-index-bar:10;
+--f-body:"Beatrice Local","Instrument Sans","Zen Kaku Gothic New",sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg-color);color:var(--ink-color);color-scheme:light;font:16px/1.8 var(--f-body);overflow-x:clip}
+body{margin:0;background:var(--bg-color);color:var(--ink-color);color-scheme:light;font:500 16px/1.8 var(--f-body);overflow-x:clip}
 h1,h2,h3,p,dl,dd,fieldset{margin:0;padding:0;border:0}
 h2{font-size:26px;line-height:1.4;font-weight:700;letter-spacing:.04em}
 button,input,textarea,select{font:inherit;color:inherit}
@@ -27,21 +30,21 @@ img{display:block;max-width:100%}
 <style>
 .hero{position:relative;background:var(--deep-color);color:#fff}
 .hero_img{width:100%;height:clamp(300px,52vh,460px);object-fit:cover;object-position:38% 60%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#08344a99,#08344a00 32%,#08344a00 50%,#08344ae6)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0c344f99,#0c344f00 32%,#0c344f00 50%,#0c344fe6)}
 .hero_bar,.hero_body{position:absolute;z-index:1;left:0;right:0}
 .hero_bar{top:12px}.hero_bar .l_inner{display:flex;justify-content:space-between;align-items:center}
-.hero_brand{font-weight:700;font-size:18px}
+.hero_brand svg{display:block;height:84px;width:auto}
 .hero_lang{display:flex;border:1px solid #ffffffb3;border-radius:22px;overflow:hidden}
-.hero_lang button{min-height:42px;padding:0 14px;border:0;background:#08344a80;color:#fff;font-size:14px}
+.hero_lang button{min-height:42px;padding:0 14px;border:0;background:#0c344f80;color:#fff;font-size:14px}
 .hero_lang button[aria-pressed=true]{background:#fff;color:var(--deep-color);font-weight:700}
 .hero_body{bottom:24px}
 .hero h1{font-size:clamp(32px,8.4vw,52px);line-height:1.25;letter-spacing:.03em}
 .hero_lead{margin-top:8px;max-width:34em;font-size:15px}
 </style>
-<p style="background:#ffd93b;color:#08344a;font-weight:700;font-size:14px;line-height:1.6;padding:10px 16px;text-align:center" data-t="proto">デザイン試作です。送信しても、まだどこにも届きません。料金も確認前のものです。</p>
+<p style="background:#fee589;color:#0c344f;font-weight:700;font-size:14px;line-height:1.6;padding:10px 16px;text-align:center" data-t="proto">デザイン試作です。送信しても、まだどこにも届きません。料金も確認前のものです。</p>
 <header class="hero" id="top">
   <img class="hero_img" src="img/tatara.jpg" width="1200" height="720" alt="">
-  <div class="hero_bar"><div class="l_inner"><span class="hero_brand">SOIL Setoda</span>
+  <div class="hero_bar"><div class="l_inner"><span class="hero_brand"><svg viewBox="326.1 208.2 140.4 178.1" role="img" aria-label="SOIL Setoda"><path d="M 396.25 313.29 C 415.56 313.29 431.21 297.63 431.21 278.32 L 429.75 278.32 C 429.75 296.82 414.75 311.82 396.25 311.82 C 377.75 311.82 362.75 296.82 362.75 278.32 L 361.29 278.32 C 361.29 297.63 376.93 313.29 396.25 313.29" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 304.73 C 410.84 304.73 422.66 292.91 422.66 278.32 L 421.19 278.32 C 421.19 292.09 410.03 303.26 396.25 303.26 C 382.47 303.26 371.31 292.09 371.31 278.32 L 369.84 278.32 C 369.84 292.91 381.66 304.73 396.25 304.73" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 296.17 C 406.11 296.17 414.1 288.18 414.1 278.32 L 412.63 278.32 C 412.63 287.37 405.3 294.7 396.25 294.7 C 387.2 294.7 379.87 287.37 379.87 278.32 L 378.4 278.32 C 378.4 288.18 386.39 296.17 396.25 296.17" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 287.61 C 401.38 287.61 405.54 283.45 405.54 278.32 L 404.07 278.32 C 404.07 282.64 400.57 286.14 396.25 286.14 C 391.93 286.14 388.43 282.64 388.43 278.32 L 386.96 278.32 C 386.96 283.45 391.12 287.61 396.25 287.61" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 338.96 C 429.75 338.96 456.89 311.82 456.89 278.32 L 455.42 278.32 C 455.42 311.0 428.94 337.49 396.25 337.49 C 363.56 337.49 337.11 311.0 337.11 278.32 L 335.64 278.32 C 335.64 311.82 362.75 338.96 396.25 338.96" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 321.84 C 420.29 321.84 439.77 302.36 439.77 278.32 L 438.3 278.32 C 438.3 301.55 419.48 320.37 396.25 320.37 C 373.02 320.37 354.2 301.55 354.2 278.32 L 352.73 278.32 C 352.73 302.36 372.21 321.84 396.25 321.84" fill="currentColor" fill-rule="nonzero"/><path d="M 463.98 278.32 C 463.98 315.7 433.66 346.05 396.25 346.05 C 358.84 346.05 328.55 315.73 328.55 278.32 L 327.09 278.32 C 327.09 316.54 358.02 347.52 396.25 347.52 C 434.47 347.52 465.45 316.51 465.45 278.32 Z M 463.98 278.32" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 330.4 C 425.02 330.4 448.33 307.09 448.33 278.32 L 446.86 278.32 C 446.86 306.28 424.21 328.93 396.25 328.93 C 368.29 328.93 345.64 306.28 345.64 278.32 L 344.17 278.32 C 344.17 307.09 367.48 330.4 396.25 330.4" fill="currentColor" fill-rule="nonzero"/><path d="M 404.07 278.39 L 405.54 278.39 C 405.54 273.25 401.38 269.1 396.25 269.1 C 391.12 269.1 386.96 273.25 386.96 278.39 L 388.43 278.39 C 388.43 274.07 391.93 270.56 396.25 270.56 C 400.57 270.56 404.07 274.07 404.07 278.39" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 236.33 C 419.48 236.33 438.3 255.16 438.3 278.39 L 439.77 278.39 C 439.77 254.34 420.29 234.86 396.25 234.86 C 372.21 234.86 352.73 254.34 352.73 278.39 L 354.2 278.39 C 354.2 255.16 373.02 236.33 396.25 236.33" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 253.45 C 410.03 253.45 421.19 264.61 421.19 278.39 L 422.66 278.39 C 422.66 263.8 410.84 251.98 396.25 251.98 C 381.66 251.98 369.84 263.8 369.84 278.39 L 371.31 278.39 C 371.31 264.61 382.47 253.45 396.25 253.45" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 260.54 C 386.39 260.54 378.4 268.53 378.4 278.39 L 379.87 278.39 C 379.87 269.34 387.2 262.01 396.25 262.01 C 405.3 262.01 412.63 269.34 412.63 278.39 L 414.1 278.39 C 414.1 268.53 406.11 260.54 396.25 260.54" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 217.75 C 362.75 217.75 335.61 244.89 335.61 278.39 L 337.08 278.39 C 337.08 245.7 363.56 219.22 396.25 219.22 C 428.94 219.22 455.42 245.7 455.42 278.39 L 456.89 278.39 C 456.89 244.89 429.75 217.75 396.25 217.75" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 209.23 C 358.06 209.23 327.09 240.2 327.09 278.39 L 328.55 278.39 C 328.55 241.01 358.87 210.7 396.25 210.7 C 433.63 210.7 463.98 241.01 463.98 278.42 L 465.45 278.42 C 465.45 240.2 434.44 209.23 396.25 209.23" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 226.31 C 367.48 226.31 344.17 249.62 344.17 278.39 L 345.64 278.39 C 345.64 250.43 368.29 227.77 396.25 227.77 C 424.21 227.77 446.86 250.43 446.86 278.39 L 448.33 278.39 C 448.33 249.62 425.02 226.31 396.25 226.31" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 243.42 C 376.93 243.42 361.29 259.07 361.29 278.39 L 362.75 278.39 C 362.75 259.88 377.75 244.89 396.25 244.89 C 414.75 244.89 429.75 259.88 429.75 278.39 L 431.21 278.39 C 431.21 259.07 415.56 243.42 396.25 243.42" fill="currentColor" fill-rule="nonzero"/><path d="M 353.74 380.92 C 354.91 382.49 356.16 383.19 358.13 383.19 C 359.88 383.19 360.82 382.32 360.82 381.16 C 360.82 379.61 358.98 379.3 357.05 378.96 C 354.66 378.57 352.34 377.95 352.34 375.21 C 352.34 373.04 354.1 371.2 357.36 371.2 C 359.91 371.2 361.68 372.04 363.14 374.0 L 361.13 375.5 C 360.2 374.07 359.09 373.32 357.14 373.32 C 355.36 373.32 354.49 374.22 354.49 375.25 C 354.49 376.77 356.14 377.04 358.23 377.39 C 360.5 377.8 362.97 378.38 362.97 381.2 C 362.97 383.62 361.12 385.32 357.96 385.32 C 355.15 385.32 353.12 384.31 351.83 382.51 Z M 353.74 380.92" fill="currentColor" fill-rule="nonzero"/><path d="M 367.47 371.43 L 377.54 371.43 L 377.54 373.49 L 369.76 373.49 L 369.76 377.32 L 375.84 377.32 L 375.84 379.08 L 369.76 379.08 L 369.76 383.05 L 377.56 383.05 L 377.56 385.12 L 367.47 385.12 Z M 367.47 371.43" fill="currentColor" fill-rule="nonzero"/><path d="M 381.28 371.43 L 392.35 371.43 L 392.35 373.43 L 387.96 373.43 L 387.96 385.12 L 385.67 385.12 L 385.67 373.43 L 381.28 373.43 Z M 381.28 371.43" fill="currentColor" fill-rule="nonzero"/><path d="M 406.24 378.25 C 406.24 375.44 404.86 373.32 401.96 373.32 C 399.23 373.32 397.71 375.5 397.71 378.25 C 397.71 381.03 399.02 383.21 401.95 383.21 C 404.88 383.21 406.24 381.07 406.24 378.25 M 395.36 378.25 C 395.36 374.48 397.75 371.24 401.96 371.24 C 406.41 371.24 408.59 374.43 408.59 378.25 C 408.59 382.08 406.36 385.31 401.93 385.31 C 397.43 385.31 395.36 382.12 395.36 378.25" fill="currentColor" fill-rule="nonzero"/><path d="M 415.35 373.51 L 415.35 383.04 L 417.73 383.04 C 421.04 383.04 422.54 381.11 422.54 378.11 C 422.54 374.99 420.94 373.51 417.59 373.51 Z M 413.06 371.43 L 417.62 371.43 C 422.33 371.43 424.88 373.75 424.88 378.11 C 424.88 382.18 422.43 385.12 417.73 385.12 L 413.06 385.12 Z M 413.06 371.43" fill="currentColor" fill-rule="nonzero"/><path d="M 431.51 380.56 L 436.6 380.56 L 434.51 375.01 L 434.04 373.53 L 433.55 375.01 Z M 432.75 371.43 L 435.38 371.43 L 440.7 385.12 L 438.3 385.12 L 437.23 382.27 L 430.89 382.27 L 429.84 385.12 L 427.42 385.12 Z M 432.75 371.43" fill="currentColor" fill-rule="nonzero"/></svg></span>
     <div class="hero_lang" role="group" aria-label="Language"><button type="button" id="lang-ja" class="js_lang" data-lang="ja" aria-pressed="true">日本語</button><button type="button" id="lang-en" class="js_lang" data-lang="en" aria-pressed="false">English</button></div></div></div>
   <div class="hero_body"><div class="l_inner"><h1 data-t="title">アクティビティ<br>お問い合わせ</h1><p class="hero_lead" data-t="lead">気になる体験を選んで、お気軽にお問い合わせください。日程や人数は未定でも大丈夫です。</p></div></div>
 </header>
@@ -49,7 +52,7 @@ img{display:block;max-width:100%}
 <style>
 .steps{background:var(--primary-color);color:#fff}
 .steps ol{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.steps li{padding:12px 4px;text-align:center;font-size:14px;color:#cfe3ea;border-bottom:4px solid transparent}
+.steps li{padding:12px 4px;text-align:center;font-size:14px;color:#f9f6f1;border-bottom:4px solid transparent}
 .steps li[aria-current]{color:#fff;font-weight:700;border-color:var(--accent-color)}
 </style>
 <nav class="steps" aria-label="Steps"><ol class="l_inner"><li data-t="s1" aria-current="step">体験を選ぶ</li><li data-t="s2">日時と人数</li><li data-t="s3">連絡先</li></ol></nav>
@@ -92,12 +95,12 @@ img{display:block;max-width:100%}
 .tour h3{font-size:20px;line-height:1.5}
 .tour p{font-size:15px;margin-top:8px}
 .tour dl{margin-top:16px;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:6px 12px;font-size:14px}
-.tour dt{color:#b9d6e0}.tour dd{white-space:pre-line}
+.tour dt{color:#f9f6f1}.tour dd{white-space:pre-line}
 .tour button{margin-top:16px;min-height:44px;padding:0 18px;border:1px solid #fff;border-radius:22px;background:none;color:#fff;font-size:14px}
 .fields{display:grid;gap:32px;align-content:start}
 .field>label,.field legend,.field_label{display:block;font-weight:700;padding:0;margin-bottom:8px}
 .req{margin-left:8px;padding:2px 8px;border-radius:4px;background:var(--accent-color);font-size:13px;font-weight:500}
-.field input:not([type=radio],[type=checkbox]),.field textarea,.field select{width:100%;min-height:54px;padding:12px 14px;border:1px solid #7f979f;border-radius:8px;background:#fff;font-size:16px;-webkit-appearance:none;appearance:none}
+.field input:not([type=radio],[type=checkbox]),.field textarea,.field select{width:100%;min-height:54px;padding:12px 14px;border:1px solid #7c7062;border-radius:8px;background:#fff;font-size:16px;-webkit-appearance:none;appearance:none}
 .field textarea{min-height:120px;display:block}
 .field [aria-invalid=true]{border:2px solid var(--error-color)}
 .field_error{color:var(--error-color);font-size:14px;font-weight:500;margin-top:6px}
@@ -106,7 +109,7 @@ img{display:block;max-width:100%}
 .more{width:100%;min-height:54px;border:1px dashed var(--primary-color);border-radius:10px;background:#fff;color:var(--primary-color);font-weight:700}
 .extras{display:grid;gap:8px}.extras .chip span{width:100%;min-height:48px;padding:8px 14px;border-radius:10px;white-space:normal;line-height:1.5}
 .open{margin-top:12px}
-.field input:disabled{background:var(--field-color);color:#7f979f;border-color:var(--line-color)}
+.field input:disabled{background:var(--field-color);color:#7c7062;border-color:var(--line-color)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{position:relative}
 .chip:has(:checked) span{background:var(--primary-color);border-color:var(--primary-color);color:#fff;font-weight:700}
@@ -122,7 +125,7 @@ img{display:block;max-width:100%}
 .bikes .count_ctl{justify-content:center}.bikes .count:last-child{grid-column:1/-1}
 .count_ctl{display:flex;align-items:center;flex:none}
 .count button{width:46px;height:46px;border:1px solid var(--primary-color);border-radius:50%;background:#fff;color:var(--primary-color);font-size:22px;line-height:1}
-.count button:disabled{border-color:var(--line-color);color:#8fa3aa;cursor:default}
+.count button:disabled{border-color:var(--line-color);color:#7c7062;cursor:default}
 .count output{width:46px;text-align:center;font-size:20px;font-weight:700}
 @media(min-width:768px){.plan{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px}}
 </style>
@@ -165,7 +168,7 @@ img{display:block;max-width:100%}
   <p class="field_error" id="send-error" role="alert"></p>
 </div></div></section>
 <section class="l_section js_step" id="step-5" hidden><div class="l_inner"><div class="contact done">
-  <svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="44" fill="#ffd93b"/><path d="M26 45l13 13 24-27" fill="none" stroke="#08344a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="44" fill="#fee589"/><path d="M26 45l13 13 24-27" fill="none" stroke="#0c344f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <h2 tabindex="-1" class="js_done-title"></h2><p class="js_done-text"></p><button type="button" id="restart" data-t="restart">最初に戻る</button>
 </div></div></section>
 
@@ -176,7 +179,7 @@ img{display:block;max-width:100%}
 .bar_back,.bar_next{min-height:56px;border-radius:28px;font-weight:700;flex:none}
 .bar_back{padding:0 18px;border:0;background:none;color:var(--primary-color)}
 .bar_next{padding:0 28px;border:0;background:var(--accent-color);color:var(--deep-color)}
-.bar_next:disabled{background:#e3eaec;color:#5c7078;cursor:default}
+.bar_next:disabled{background:#7c706233;color:#7c7062;cursor:default}
 .foot{background:var(--deep-color);color:#fff;padding:32px 0 136px;font-size:14px}.foot a{color:#fff}.foot p+p{margin-top:8px}
 </style>
 <div class="bar js_bar"><div class="l_inner"><button type="button" class="bar_back" id="back" data-t="back" hidden>戻る</button><span class="bar_pick js_pick" aria-live="polite"></span><button type="submit" class="bar_next" id="next"></button></div></div>
@@ -208,7 +211,7 @@ const TOURS=[
 {id:'sup',c:'sea',n:['SUP体験','Stand-up paddleboarding'],p:['1名 9,000円／2名以上 8,000円/人','1 guest ¥9,000 / 2+ ¥8,000 each'],s:['5月〜9月','May to September'],m:[5,6,7,8,9],d:['約120分','120 min'],z:1,cut:[2,'17:00'],x:['インストラクターが丁寧にコツをお伝えします。コースは当日の海を見て決めます。','An instructor will show you the basics, and choose the course for the day’s conditions.'],i:['ボード、講習、お水','Board, lesson and water'],o:['11歳以下のお子さまは、1,200円/人でガイドのボートに同乗できます。','Children 11 and under can ride with the guide for ¥1,200 each.']},
 {id:'sunsetsup',c:'sea',n:['サンセットSUP','Sunset paddleboarding'],p:['1名 9,000円／2名以上 8,000円/人','1 guest ¥9,000 / 2+ ¥8,000 each'],s:['5月〜9月','May to September'],m:[5,6,7,8,9],d:['約90分','90 min'],t:[],sun:1,cut:[2,'17:00'],x:['夕日に向かって漕いだり、ボードの上でただ眺めたり。静かな海で過ごすショートツアーです。','Paddle toward the sunset, or simply float and watch it, on this short tour.'],i:['ボード、講習、お水','Board, lesson and water'],o:['11歳以下のお子さまは、1,200円/人でガイドのボートに同乗できます。','Children 11 and under can ride with the guide for ¥1,200 each.']},
 {id:'cruise',c:'sea',n:['サンセットクルーズ','Sunset cruise'],p:['2名 86,900円〜','From ¥86,900 for 2'],s:Y,d:['約120分','120 min'],t:['17:00'],sun:1,cut:[2,'17:00'],x:['1日1便。橋の下をくぐり、能島のまわりや渦潮を巡って、最後に夕日を眺めます。','One departure a day. Pass under bridges, see Noshima and the whirlpools, and end with the sunset.'],i:['ソフトドリンク、ライフジャケット','Soft drinks and life jackets'],o:['料金は人数とお飲み物で変わります。','Price depends on group size and drinks.']},
-{id:'bonfire',c:'sea',n:['瀬戸内夕暮れの焚き火体験','Setouchi bonfire at dusk'],p:['3,500円/人','¥3,500 each'],s:Y,d:['約60分','60 min'],t:['16:00'],sun:1,cut:[1,'17:00'],x:['夕焼けに染まる海を眺めながら、焚き火を囲みます。','Gather around a fire as the sea turns to dusk.'],i:['マシュマロ','Marshmallows'],o:['ほかのお客さまとご一緒になることがあります。貸切は1グループ3,000円の追加です。','You may share with other guests. A private session is ¥3,000 extra per group.']},
+{id:'bonfire',c:'sea',n:['瀬戸内夕暮れの焚き火体験','Setouchi bonfire at dusk'],p:['3,500円/人','¥3,500 each'],s:Y,d:['約60分','60 min'],t:['16:00'],sun:1,cut:[1,'17:00'],x:['夕焼けに染まる海を眺めながら、焚き火を囲みます。','Gather around a fire as the sea turns to dusk.'],i:['マシュマロ','Marshmallows'],o:['ほかのゲストとご一緒になることがあります。貸切は1グループ3,000円の追加です。','You may share with other guests. A private session is ¥3,000 extra per group.']},
 {id:'fishing',c:'sea',n:['漁船に乗って釣り体験','Fishing on a local boat'],p:['29,500円〜','From ¥29,500'],s:Y,d:['120〜360分','120–360 min'],t:H(9,13),cut:[2,'17:00'],x:['地元の漁師さんの船で、長年の経験で知る釣り場へ向かいます。','Head out with a local fisherman to the spots he knows best.'],i:['竿、釣り餌、グローブ、水','Rod, bait, gloves and water'],o:['料金は人数とスタッフの同行で変わります。','Price depends on group size and staff.']},
 {id:'trek',c:'sea',n:['瀬戸内海を一望できる低山トレッキング（白滝山）','Mt. Shirataki trek'],p:['9,500円/人','¥9,500 each'],s:['10月〜5月','October to May'],m:[10,11,12,1,2,3,4,5],min:2,d:['約150分','150 min'],t:['09:00','13:00'],cut:[2,'17:00'],x:['因島の標高226mの白滝山へ。遮るもののない山頂から、多島美を見渡します。','Climb 226 m Mt. Shirataki on Innoshima for an open view across the islands.'],o:['10歳以上の方におすすめです。','Recommended for ages 10 and over.']},
 {id:'onomichi',c:'sea culture',n:['地元ガイド たつき と巡る尾道探検ツアー','Onomichi discovery tour'],p:['1グループ 35,000円（4名まで）','¥35,000 per group (up to 4)'],s:Y,d:['10:15〜15:45','10:15–15:45'],t:['10:15'],cut:[1,'17:00'],x:['細い路地や石段をたどり、御袖天満宮や千光寺山の展望台へ。','Follow narrow lanes and stone steps to Misode Tenmangu and the Senkoji lookout.'],i:['ロープウェイ片道、送迎','One-way ropeway ticket and transfer'],o:['坂道や石段を長く歩きます。歩きやすい靴でお越しください。飲食代は別です。','Expect long slopes and steps, so wear comfortable shoes. Food is not included.']}];
@@ -237,7 +240,7 @@ const yen=n=>'¥'+n.toLocaleString('en-US');
 const count=(key,label,sub,n,min,i,img,info)=>`<div class="count${n?' is-active':''}">${img?`<img src="img/bike-${img}.jpg" width="480" height="360" alt="">`:''}<div class="count_text">${esc(label)}${sub?`<small>${esc(sub)}</small>`:''}${info||''}</div><div class="count_ctl"><button type="button" id="dec-${i}" data-key="${esc(key)}" data-by="-1" aria-label="${esc(label)} ${t('minus')}" ${n<=min?'disabled':''}>−</button><output>${n}</output><button type="button" id="inc-${i}" data-key="${esc(key)}" data-by="1" aria-label="${esc(label)} ${t('plus')}" ${n>=20?'disabled':''}>＋</button></div></div>`;
 function cards(){
   $('.js_filter').innerHTML=CAT.map(c=>`<button type="button" id="cat-${c[0]}" data-cat="${c[0]}" aria-pressed="${S.cat===c[0]}">${c[1+L()]}</button>`).join('');
-  $('.js_cards').innerHTML=TOURS.filter(x=>S.cat==='all'||x.c.split(' ').includes(S.cat)).map(x=>`<label class="m_card"><input type="radio" name="tour" id="tour-${x.id}" value="${x.id}" ${S.tour===x.id?'checked':''}><div class="m_card_photo"><img src="img/${x.id}.jpg" width="840" height="560" loading="lazy" alt="">${x.m?`<span class="m_card_season">${x.s[L()]}</span>`:''}<span class="m_card_check"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="#08344a" stroke-width="2.6"/></svg></span></div><h3>${x.n[L()]}</h3><p>${x.p[L()].replace('／','<br>').replace(' / ','<br>')}</p><p>${x.d[L()]}</p></label>`).join('');
+  $('.js_cards').innerHTML=TOURS.filter(x=>S.cat==='all'||x.c.split(' ').includes(S.cat)).map(x=>`<label class="m_card"><input type="radio" name="tour" id="tour-${x.id}" value="${x.id}" ${S.tour===x.id?'checked':''}><div class="m_card_photo"><img src="img/${x.id}.jpg" width="840" height="560" loading="lazy" alt="">${x.m?`<span class="m_card_season">${x.s[L()]}</span>`:''}<span class="m_card_check"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="#0c344f" stroke-width="2.6"/></svg></span></div><h3>${x.n[L()]}</h3><p>${x.p[L()].replace('／','<br>').replace(' / ','<br>')}</p><p>${x.d[L()]}</p></label>`).join('');
 }
 function counts(){
   const l=L();
