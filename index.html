@@ -103,6 +103,8 @@ img{display:block;max-width:100%}
 .field_error{color:var(--error-color);font-size:14px;font-weight:500;margin-top:6px}
 .field_error:empty{display:none}
 .field .u_note{margin-top:6px}
+.more{width:100%;min-height:54px;border:1px dashed var(--primary-color);border-radius:10px;background:#fff;color:var(--primary-color);font-weight:700}
+.extras{display:grid;gap:8px}.extras .chip span{width:100%;min-height:48px;padding:8px 14px;border-radius:10px;white-space:normal;line-height:1.5}
 .open{margin-top:12px}
 .field input:disabled{background:var(--field-color);color:#7f979f;border-color:var(--line-color)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -132,6 +134,7 @@ img{display:block;max-width:100%}
     <div class="field js_rental"><span class="field_label"><span data-t="bikes">自転車と台数</span></span><div class="bikes js_bikes"></div><p class="u_note" data-t="bikeNote">台数に限りがあり、ご希望に添えない場合があります。</p></div>
     <div class="field js_rental"><label for="height" data-t="height">乗る方の身長</label><input id="height" autocomplete="off"></div>
     <div class="field"><span class="field_label"><span data-t="people">人数</span></span><div class="counts js_people"></div><div class="chips open"><label class="chip"><input type="checkbox" id="peopleOpen"><span data-t="peopleOpen">人数は未定</span></label></div><p class="field_error" id="people-error" role="alert"></p><p class="u_note js_people-note"></p></div>
+    <div class="field js_more"><button type="button" class="more" id="more" aria-expanded="false" data-t="more">ほかにも気になる体験がある</button><fieldset class="js_extras" hidden><legend data-t="extra">ほかに気になる体験</legend><div class="extras js_extra-list"></div></fieldset></div>
   </div></div>
 </div></section>
 
@@ -185,9 +188,9 @@ const ENDPOINT='';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T={
-ja:{title:'アクティビティ<br>お問い合わせ',lead:'気になる体験を選んで、お気軽にお問い合わせください。日程や人数は未定でも大丈夫です。',s1:'体験を選ぶ',s2:'日時と人数',s3:'連絡先',h1:'どの体験にしますか',h2:'日時と人数',h3:'ご連絡先',h4:'この内容でよろしいですか',undecided:'まだ決めていない・質問だけしたい',req:'必須',date:'ご希望日',time:'開始時間',plan:'プラン',bikes:'自転車と台数',bikeNote:'台数に限りがあり、ご希望に添えない場合があります。',height:'乗る方の身長',people:'人数',name:'お名前',email:'メールアドレス',emailNote:'折り返しのご連絡に使います。',tel:'電話番号',stay:'ご宿泊先',memo:'ご質問・ご要望',policy:'<strong>まだ予約は確定していません。</strong><br>空きを確認して、スタッフから折り返しご連絡します。そのやり取りで予約が確定します。催行側の都合や天候により、中止になることがあります。',restart:'最初に戻る',notice:'<strong>送信しただけでは、予約は確定しません。</strong><br>空きを確認して、スタッフから折り返しご連絡します。',exp:'体験',dateOpen:'日程は未定',peopleOpen:'人数は未定',openNote:'候補日があれば、このあとの質問欄にお書きください。',back:'戻る',proto:'デザイン試作です。送信しても、まだどこにも届きません。料金も確認前のものです。',
+ja:{title:'アクティビティ<br>お問い合わせ',lead:'気になる体験を選んで、お気軽にお問い合わせください。日程や人数は未定でも大丈夫です。',s1:'体験を選ぶ',s2:'日時と人数',s3:'連絡先',h1:'どの体験にしますか',h2:'日時と人数',h3:'ご連絡先',h4:'この内容でよろしいですか',undecided:'まだ決めていない・質問だけしたい',req:'必須',date:'ご希望日',time:'開始時間',plan:'プラン',bikes:'自転車と台数',bikeNote:'台数に限りがあり、ご希望に添えない場合があります。',height:'乗る方の身長',people:'人数',name:'お名前',email:'メールアドレス',emailNote:'折り返しのご連絡に使います。',tel:'電話番号',stay:'ご宿泊先',memo:'ご質問・ご要望',policy:'<strong>まだ予約は確定していません。</strong><br>空きを確認して、スタッフから折り返しご連絡します。そのやり取りで予約が確定します。催行側の都合や天候により、中止になることがあります。',restart:'最初に戻る',notice:'<strong>送信しただけでは、予約は確定しません。</strong><br>空きを確認して、スタッフから折り返しご連絡します。',exp:'体験',more:'＋ ほかにも気になる体験がある',extra:'ほかに気になる体験',dateOpen:'日程は未定',peopleOpen:'人数は未定',openNote:'候補日があれば、このあとの質問欄にお書きください。',back:'戻る',proto:'デザイン試作です。送信しても、まだどこにも届きません。料金も確認前のものです。',
 next:'次へ',check:'確認する',send:'問い合わせを送る',pickNone:'体験を選んでください',change:'体験を選び直す',lSeason:'時期',lTime:'時間',lPrice:'料金',lInc:'含むもの',lCut:'受付締切',lNote:'ご案内',adult:'大人',kid:'お子さま',any:'未定',cut:(d,h)=>(d===1?'前日':d+'日前')+h+'まで',eDate:'ご希望日を選ぶか、「日程は未定」を押してください',eSoon:'受付締切を過ぎています。もう少し先の日をお選びください',eSeason:s=>`この体験の時期は${s}です。別の日をお選びください`,ePeople:'人数を入れるか、「人数は未定」を押してください',eName:'お名前を入れてください',eEmail:'メールアドレスをご確認ください',min2:'2名から催行します。',over:'5名以上の場合は、空きを確認してご相談させてください。',unit:'名',bikeUnit:'台',sunTime:'季節により時間が変わります。',doneT:'試作の送信まで進みました',doneP:'本番では、ここに「まだ予約は確定していません。スタッフから折り返しご連絡します」と出ます。今は、どこにも送っていません。',liveT:'お問い合わせを受け付けました',liveP:'まだ予約は確定していません。空きを確認して、スタッフから折り返しご連絡します。',eSend:'送信できませんでした。時間をおいてもう一度お試しいただくか、お電話ください。',minus:'減らす',plus:'増やす',heightPh:'例：165cm、150cm'},
-en:{title:'Ask about<br>activities',lead:'Choose what interests you and send us an inquiry. You do not need to know your dates or group size yet.',s1:'Experience',s2:'Date & group',s3:'Contact',h1:'What would you like to do?',h2:'Date and group',h3:'Your contact details',h4:'Does everything look right?',undecided:'Not decided yet, or just a question',req:'Required',date:'Preferred date',time:'Start time',plan:'Rental length',bikes:'Bikes',bikeNote:'Numbers are limited, so your first choice may not be available.',height:'Height of each rider',people:'Group size',name:'Full name',email:'Email',emailNote:'We will use this to get back to you.',tel:'Phone number',stay:'Where are you staying?',memo:'Questions or requests',policy:'<strong>This is not a confirmed booking yet.</strong><br>Our staff will check availability and get back to you to confirm. Activities may be cancelled due to weather or operational reasons.',restart:'Back to start',notice:'<strong>Sending this form does not confirm a booking.</strong><br>Our staff will check availability and get back to you.',exp:'Experience',dateOpen:'I have not decided on a date',peopleOpen:'Group size not decided',openNote:'If you have dates in mind, add them under questions on the next page.',back:'Back',proto:'Design prototype. Nothing you submit is sent anywhere yet, and prices are not final.',
+en:{title:'Ask about<br>activities',lead:'Choose what interests you and send us an inquiry. You do not need to know your dates or group size yet.',s1:'Experience',s2:'Date & group',s3:'Contact',h1:'What would you like to do?',h2:'Date and group',h3:'Your contact details',h4:'Does everything look right?',undecided:'Not decided yet, or just a question',req:'Required',date:'Preferred date',time:'Start time',plan:'Rental length',bikes:'Bikes',bikeNote:'Numbers are limited, so your first choice may not be available.',height:'Height of each rider',people:'Group size',name:'Full name',email:'Email',emailNote:'We will use this to get back to you.',tel:'Phone number',stay:'Where are you staying?',memo:'Questions or requests',policy:'<strong>This is not a confirmed booking yet.</strong><br>Our staff will check availability and get back to you to confirm. Activities may be cancelled due to weather or operational reasons.',restart:'Back to start',notice:'<strong>Sending this form does not confirm a booking.</strong><br>Our staff will check availability and get back to you.',exp:'Experience',more:'+ I am interested in other activities too',extra:'Also interested in',dateOpen:'I have not decided on a date',peopleOpen:'Group size not decided',openNote:'If you have dates in mind, add them under questions on the next page.',back:'Back',proto:'Design prototype. Nothing you submit is sent anywhere yet, and prices are not final.',
 next:'Next',check:'Review',send:'Send inquiry',pickNone:'Choose an experience',change:'Choose another',lSeason:'Season',lTime:'Time',lPrice:'Price',lInc:'Included',lCut:'Contact us by',lNote:'Notes',adult:'Adults',kid:'Children',any:'Not sure',cut:(d,h)=>`${h}, ${d} day${d>1?'s':''} before`,eDate:'Choose a date, or tell us you have not decided',eSoon:'We can no longer take inquiries for this date. Please choose a later date',eSeason:s=>`This experience runs ${s}. Please choose another date`,ePeople:'Enter your group size, or tell us you have not decided',eName:'Please enter your name',eEmail:'Please check your email address',min2:'Minimum 2 guests.',over:'For 5 or more guests, we will check what we can arrange.',unit:'',bikeUnit:'',sunTime:'Times change with the season.',doneT:'You reached the end of the prototype',doneP:'In the live version, guests are told here that the booking is not confirmed yet and that our staff will get back to them. Nothing was sent.',liveT:'We have received your inquiry',liveP:'Your booking is not confirmed yet. Our staff will check availability and get back to you.',eSend:'We could not send your inquiry. Please try again later or call us.',minus:'Fewer',plus:'More',heightPh:'e.g. 165cm, 150cm'}};
 const CAT=[['all','すべて','All'],['cycle','サイクリング','Cycling'],['farm','収穫','Harvest'],['culture','神社・文化','Culture'],['sea','海・アクティブ','Sea & active']];
 const Y=['通年','year-round'],H=(a,b)=>Array.from({length:b-a+1},(_,i)=>String(a+i).padStart(2,'0')+':00');
@@ -212,7 +215,7 @@ const BIKES=[['Jetter S','電動スポーツ　145〜180cm','E-sport, 145–180c
 const PLANS=[['3時間','3 hours'],['1日','1 day'],['未定','Not sure']];
 const STAYS=['SOIL Setoda','Azumi Setoda',['ほかの宿','Elsewhere'],['日帰り','Day trip']];
 const ZONES=[['午前','Morning'],['午後','Afternoon']];
-let S={lang:'ja',step:1,cat:'all',tour:'',date:'',dateOpen:false,peopleOpen:false,time:'',plan:'',bikes:{},adult:2,kid:0,name:'',email:'',tel:'',height:'',stay:'',memo:''};
+let S={lang:'ja',step:1,more:false,extra:[],cat:'all',tour:'',date:'',dateOpen:false,peopleOpen:false,time:'',plan:'',bikes:{},adult:2,kid:0,name:'',email:'',tel:'',height:'',stay:'',memo:''};
 const L=()=>S.lang==='en'?1:0,t=k=>T[S.lang][k],tour=()=>TOURS.find(x=>x.id===S.tour);
 const pair=v=>Array.isArray(v)?v:[v,v];
 const jst=()=>new Date(new Intl.DateTimeFormat('sv',{timeZone:'Asia/Tokyo',dateStyle:'short',timeStyle:'medium'}).format(new Date()).replace(' ','T')+'Z');
@@ -246,6 +249,8 @@ function plan(){
   $('#date').min=minDate(x);
   $('#date').disabled=S.dateOpen;$('#dateOpen').checked=S.dateOpen;$('#peopleOpen').checked=S.peopleOpen;
   $('#date-note').textContent=S.dateOpen?t('openNote'):x?[t('lCut')+(l?': ':'：')+t('cut')(...x.cut),x.sun&&!x.t.length?t('sunTime'):''].filter(Boolean).join(l?'. ':'。'):'';
+  $('.js_more').hidden=!x;$('#more').hidden=S.more;$('.js_extras').hidden=!S.more;
+  $('.js_extra-list').innerHTML=TOURS.filter(q=>q.id!==S.tour).map(q=>`<label class="chip"><input type="checkbox" name="extra" id="extra-${q.id}" value="${q.id}" ${S.extra.includes(q.id)?'checked':''}><span>${q.n[l]}${q.m?(l?' ('+q.s[1]+')':'（'+q.s[0]+'）'):''}</span></label>`).join('');
   counts();
 }
 // 予約一覧に入れる形。キーは管理ツールの inquiryRecord_ が読む質問名と同じ
@@ -253,7 +258,8 @@ function payload(){
   const x=tour(),r=x&&x.id==='rental',b=Object.entries(S.bikes).filter(e=>e[1]);
   const o={'アクティビティ':x?(r?'レンタサイクル':x.n[0]):'未定','ご希望日':S.dateOpen?'':S.date,'参加人数（大人）':S.peopleOpen?'未定':S.adult+'名','参加人数（お子さま）':S.peopleOpen?'未定':S.kid+'名','氏名':S.name.trim(),'メールアドレス':S.email.trim(),'電話番号':S.tel.trim(),'ご宿泊':S.stay,'言語':S.lang==='en'?'英語':'日本語'};
   if(/^\d/.test(S.time))o['ご希望の開始時間（目安）']=S.time;else if(S.time)o['ご希望の時間帯']=S.time;
-  let memo=S.memo.trim();
+  const ex=TOURS.filter(q=>S.extra.includes(q.id)).map(q=>q.n[0]);
+  const memo=[ex.length?'ほかに気になる体験：'+ex.join('、'):'',S.memo.trim()].filter(Boolean).join('\n');
   if(r){o['プラン（予定）']=S.plan||'未定';o['ご希望の自転車']=b.map(e=>e[0]);o['台数（予定）']=b.length?b.reduce((a,e)=>a+e[1],0)+'台':'';o['ご利用になる方の身長']=S.height.trim();if(b.length)o['自転車についてのご質問・ご要望']=b.map(e=>e[0]+'×'+e[1]).join('、');}
   o['ご質問・ご要望']=memo;return o;
 }
@@ -261,7 +267,7 @@ function review(){
   const x=tour(),l=L(),lab=(list,v)=>{const f=list.map(pair).find(p=>p[0]===v);return f?f[l]:v;};
   const n=[[S.adult,'adult'],[S.kid,'kid']].filter(a=>a[0]).map(a=>l?`${t(a[1])}: ${a[0]}`:`${t(a[1])}${a[0]}名`).join(l?', ':'、');
   const b=BIKES.filter(q=>S.bikes[q[0]]).map(q=>`${l&&q[3]||q[0]} × ${S.bikes[q[0]]}`).join('\n'),r=x&&x.id==='rental';
-  const rows=[['exp',x?x.n[l]:t('any')],['date',S.dateOpen?t('any'):showDate(S.date)],['time',/^\d/.test(S.time)?S.time.replace(/^0/,''):S.time==='未定'?t('any'):lab(ZONES,S.time)],['plan',r&&lab(PLANS,S.plan)],['bikes',r&&b],['height',r&&S.height],['people',S.peopleOpen?t('any'):n],['name',S.name],['email',S.email],['tel',S.tel],['stay',lab(STAYS,S.stay)],['memo',S.memo]].filter(q=>q[1]);
+  const rows=[['exp',x?x.n[l]:t('any')],['extra',TOURS.filter(q=>S.extra.includes(q.id)).map(q=>q.n[l]).join('\n')],['date',S.dateOpen?t('any'):showDate(S.date)],['time',/^\d/.test(S.time)?S.time.replace(/^0/,''):S.time==='未定'?t('any'):lab(ZONES,S.time)],['plan',r&&lab(PLANS,S.plan)],['bikes',r&&b],['height',r&&S.height],['people',S.peopleOpen?t('any'):n],['name',S.name],['email',S.email],['tel',S.tel],['stay',lab(STAYS,S.stay)],['memo',S.memo]].filter(q=>q[1]);
   $('.js_review').innerHTML=rows.map(q=>`<div><dt>${t(q[0])}</dt><dd>${esc(q[1])}</dd></div>`).join('');
 }
 function bar(){
@@ -301,13 +307,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.dataset.lang){S.lang=b.dataset.lang;render();}
   else if(b.dataset.cat){S.cat=b.dataset.cat;cards();$('#cat-'+S.cat).focus();}
   else if(b.dataset.key){const k=b.dataset.key,by=+b.dataset.by,id=b.id;if(k.startsWith('b:')){const n=k.slice(2);S.bikes[n]=Math.max(0,(S.bikes[n]||0)+by);}else S[k]=Math.max(0,S[k]+by);counts();err('people','');const f=$('#'+id);(f.disabled?f.parentNode.querySelector('button:not(:disabled)'):f).focus();}
-  else if(b.id==='undecided'){S={...S,tour:'',time:'',ask:true,dateOpen:true,peopleOpen:true};go(3);}
+  else if(b.id==='undecided'){S={...S,more:false,extra:[],tour:'',time:'',ask:true,dateOpen:true,peopleOpen:true};go(3);}
+  else if(b.id==='more'){S.more=true;plan();$('.js_extra-list input').focus();}
   else if(b.id==='change')go(1);
   else if(b.id==='back')go(S.step-1);
-  else if(b.id==='restart'){S={...S,ask:false,tour:'',date:'',dateOpen:false,peopleOpen:false,time:'',plan:'',bikes:{},adult:2,kid:0,name:'',email:'',tel:'',height:'',stay:'',memo:''};go(1);}
+  else if(b.id==='restart'){S={...S,ask:false,more:false,extra:[],tour:'',date:'',dateOpen:false,peopleOpen:false,time:'',plan:'',bikes:{},adult:2,kid:0,name:'',email:'',tel:'',height:'',stay:'',memo:''};go(1);}
   save();});
 $('#form').addEventListener('input',e=>{const x=e.target;
-  if(x.name==='tour'){S.tour=x.value;S.time='';if(S.ask)S={...S,ask:false,dateOpen:false,peopleOpen:false};bar();plan();}
+  if(x.name==='tour'){S.tour=x.value;S.time='';S.extra=S.extra.filter(i=>i!==S.tour);if(S.ask)S={...S,ask:false,dateOpen:false,peopleOpen:false};bar();plan();}
+  else if(x.name==='extra')S.extra=x.checked?[...S.extra,x.value]:S.extra.filter(i=>i!==x.value);
   else if(x.type==='checkbox'){S[x.id]=x.checked;err(x.id==='dateOpen'?'date':'people','');plan();}
   else if(x.type==='radio')S[x.name]=x.value;else if(x.id in S)S[x.id]=x.value;
   if(x.id==='date')err('date',S.date?dateError():'');else if(x.id==='name'||x.id==='email')err(x.id,'');
