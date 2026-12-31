@@ -118,6 +118,7 @@ img{display:block;max-width:100%}
 .bikes .count{flex-direction:column;align-items:stretch;gap:8px;padding:0 0 12px;border:1px solid var(--line-color);border-radius:10px;overflow:hidden;background:#fff}
 .bikes .is-active{border-color:var(--deep-color);box-shadow:0 0 0 2px var(--accent-color)}
 .bikes img{width:100%;height:auto}.bikes .count_text{padding:4px 12px 0;flex:1;font-weight:700;line-height:1.5}.bikes small{font-weight:400}
+.fee{margin-top:6px;font-size:14px}.fee div{display:flex;justify-content:space-between}.fee dt{font-weight:400;color:var(--sub-color)}
 .bikes .count_ctl{justify-content:center}.bikes .count:last-child{grid-column:1/-1}
 .count_ctl{display:flex;align-items:center;flex:none}
 .count button{width:46px;height:46px;border:1px solid var(--primary-color);border-radius:50%;background:#fff;color:var(--primary-color);font-size:22px;line-height:1}
@@ -211,7 +212,17 @@ const TOURS=[
 {id:'fishing',c:'sea',n:['漁船に乗って釣り体験','Fishing on a local boat'],p:['29,500円〜','From ¥29,500'],s:Y,d:['120〜360分','120–360 min'],t:H(9,13),cut:[2,'17:00'],x:['地元の漁師さんの船で、長年の経験で知る釣り場へ向かいます。','Head out with a local fisherman to the spots he knows best.'],i:['竿、釣り餌、グローブ、水','Rod, bait, gloves and water'],o:['料金は人数とスタッフの同行で変わります。','Price depends on group size and staff.']},
 {id:'trek',c:'sea',n:['瀬戸内海を一望できる低山トレッキング（白滝山）','Mt. Shirataki trek'],p:['9,500円/人','¥9,500 each'],s:['10月〜5月','October to May'],m:[10,11,12,1,2,3,4,5],min:2,d:['約150分','150 min'],t:['09:00','13:00'],cut:[2,'17:00'],x:['因島の標高226mの白滝山へ。遮るもののない山頂から、多島美を見渡します。','Climb 226 m Mt. Shirataki on Innoshima for an open view across the islands.'],o:['10歳以上の方におすすめです。','Recommended for ages 10 and over.']},
 {id:'onomichi',c:'sea culture',n:['地元ガイド たつき と巡る尾道探検ツアー','Onomichi discovery tour'],p:['1グループ 35,000円（4名まで）','¥35,000 per group (up to 4)'],s:Y,d:['10:15〜15:45','10:15–15:45'],t:['10:15'],cut:[1,'17:00'],x:['細い路地や石段をたどり、御袖天満宮や千光寺山の展望台へ。','Follow narrow lanes and stone steps to Misode Tenmangu and the Senkoji lookout.'],i:['ロープウェイ片道、送迎','One-way ropeway ticket and transfer'],o:['坂道や石段を長く歩きます。歩きやすい靴でお越しください。飲食代は別です。','Expect long slopes and steps, so wear comfortable shoes. Food is not included.']}];
-const BIKES=[['Jetter S','電動スポーツ　145〜180cm','E-sport, 145–180cm','','jetter'],['Jetter L','電動スポーツ　155〜185cm','E-sport, 155–185cm','','jetter'],['GIANT','電動スポーツ　185〜200cm','E-sport, 185–200cm','','giant'],['おのチャリ','カゴ付き電動自転車','E-bike with basket','Onochari','onochari'],['Nagi','ミニベロ','Small-wheel bike','','nagi'],['BMX','小回りのきく街乗り向け','Nimble, for riding in town','','bmx'],['A-1','マウンテンバイク','Mountain bike','','a1'],['A-1 Kids','子供用','For children','','a1kids'],['その他（チャイルドシート付）','お子さまを乗せる方に。手配して確認します','We will check and arrange one','Bike with child seat']];
+const BIKES=[
+// 名前, 種類（日・英）, 英語名, 写真, 身長, 3時間, 1日（料金は店頭の「Bike Rentals.pdf」2026-12-23版、キッズは管理ツールの「自転車」シートより）
+['Jetter S','電動スポーツ','E-sport','','jetter',[145,180],4000,5000],
+['Jetter L','電動スポーツ','E-sport','','jetter',[155,185],4000,5000],
+['GIANT','電動スポーツ','E-sport','','giant',[185,200],5000,9000],
+['おのチャリ','カゴ付き電動自転車','E-bike with basket','Onochari','onochari',[140,175],3000,4000],
+['Nagi','ミニベロ','Small-wheel bike','','nagi',[150,175],2000,3000],
+['BMX','小回りのきく街乗り向け','Nimble, for riding in town','','bmx',[140,175],2000,3000],
+['A-1','マウンテンバイク','Mountain bike','','a1',[160,185],2500,3500],
+['A-1 Kids','子供用','For children','','a1kids',[115,140],1000,1000],
+['その他（チャイルドシート付）','お子さまを乗せる方に。手配して確認し、料金もご案内します','For riding with a small child. We will check availability and tell you the price','Bike with child seat']];
 const PLANS=[['3時間','3 hours'],['1日','1 day'],['未定','Not sure']];
 const STAYS=['SOIL Setoda','Azumi Setoda',['ほかの宿','Elsewhere'],['日帰り','Day trip']];
 const ZONES=[['午前','Morning'],['午後','Afternoon']];
@@ -222,15 +233,17 @@ const jst=()=>new Date(new Intl.DateTimeFormat('sv',{timeZone:'Asia/Tokyo',dateS
 function minDate(x){const c=x?x.cut:[1,'17:00'],n=jst(),late=n.toISOString().slice(11,16)>c[1];n.setUTCDate(n.getUTCDate()+c[0]+(late?1:0));return n.toISOString().slice(0,10);}
 const showDate=d=>d?new Intl.DateTimeFormat(L()?'en-GB':'ja-JP',{dateStyle:L()?'full':'long',timeZone:'UTC',...(L()?{}:{dateStyle:undefined,year:'numeric',month:'long',day:'numeric',weekday:'short'})}).format(new Date(d+'T00:00Z')):'';
 const chip=(name,val,label,i)=>`<label class="chip"><input type="radio" name="${name}" id="${name}-${i}" value="${esc(val)}" ${S[name]===val?'checked':''}><span>${esc(label)}</span></label>`;
-const count=(key,label,sub,n,min,i,img)=>`<div class="count${n?' is-active':''}">${img?`<img src="img/bike-${img}.jpg" width="480" height="360" alt="">`:''}<div class="count_text">${esc(label)}${sub?`<small>${esc(sub)}</small>`:''}</div><div class="count_ctl"><button type="button" id="dec-${i}" data-key="${esc(key)}" data-by="-1" aria-label="${esc(label)} ${t('minus')}" ${n<=min?'disabled':''}>−</button><output>${n}</output><button type="button" id="inc-${i}" data-key="${esc(key)}" data-by="1" aria-label="${esc(label)} ${t('plus')}" ${n>=20?'disabled':''}>＋</button></div></div>`;
+const yen=n=>'¥'+n.toLocaleString('en-US');
+const count=(key,label,sub,n,min,i,img,info)=>`<div class="count${n?' is-active':''}">${img?`<img src="img/bike-${img}.jpg" width="480" height="360" alt="">`:''}<div class="count_text">${esc(label)}${sub?`<small>${esc(sub)}</small>`:''}${info||''}</div><div class="count_ctl"><button type="button" id="dec-${i}" data-key="${esc(key)}" data-by="-1" aria-label="${esc(label)} ${t('minus')}" ${n<=min?'disabled':''}>−</button><output>${n}</output><button type="button" id="inc-${i}" data-key="${esc(key)}" data-by="1" aria-label="${esc(label)} ${t('plus')}" ${n>=20?'disabled':''}>＋</button></div></div>`;
 function cards(){
   $('.js_filter').innerHTML=CAT.map(c=>`<button type="button" id="cat-${c[0]}" data-cat="${c[0]}" aria-pressed="${S.cat===c[0]}">${c[1+L()]}</button>`).join('');
   $('.js_cards').innerHTML=TOURS.filter(x=>S.cat==='all'||x.c.split(' ').includes(S.cat)).map(x=>`<label class="m_card"><input type="radio" name="tour" id="tour-${x.id}" value="${x.id}" ${S.tour===x.id?'checked':''}><div class="m_card_photo"><img src="img/${x.id}.jpg" width="840" height="560" loading="lazy" alt="">${x.m?`<span class="m_card_season">${x.s[L()]}</span>`:''}<span class="m_card_check"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9" fill="none" stroke="#08344a" stroke-width="2.6"/></svg></span></div><h3>${x.n[L()]}</h3><p>${x.p[L()].replace('／','<br>').replace(' / ','<br>')}</p><p>${x.d[L()]}</p></label>`).join('');
 }
 function counts(){
+  const l=L();
   $('.js_people').hidden=S.peopleOpen;
   $('.js_people').innerHTML=count('adult',t('adult'),'',S.adult,0,'adult')+count('kid',t('kid'),'',S.kid,0,'kid');
-  $('.js_bikes').innerHTML=BIKES.map((b,i)=>count('b:'+b[0],L()&&b[3]||b[0],b[1+L()],S.bikes[b[0]]||0,0,'b'+i,b[4])).join('');
+  $('.js_bikes').innerHTML=BIKES.map((b,i)=>count('b:'+b[0],L()&&b[3]||b[0],b[1+L()],S.bikes[b[0]]||0,0,'b'+i,b[4],b[5]?`<small>${l?'Height ':'身長 '}${b[5].join(l?'–':'〜')}cm</small><dl class="fee"><div><dt>${l?'3 hours':'3時間'}</dt><dd>${yen(b[6])}</dd></div><div><dt>${l?'1 day':'1日'}</dt><dd>${yen(b[7])}</dd></div></dl>`:'')).join('');
   const n=S.adult+S.kid,x=tour();
   $('.js_people-note').textContent=S.peopleOpen?'':[x&&x.min?t('min2'):'',x&&x.id!=='rental'&&n>4?t('over'):''].filter(Boolean).join(' ');
 }
