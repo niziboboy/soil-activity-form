@@ -2,8 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <title>SOIL Setoda アクティビティ問い合わせ</title>
 <meta name="claude:search" content="SOIL Setoda のアクティビティお問い合わせフォームのデザイン試作。写真のカードから体験を選び、日時と人数、連絡先を入れて確認まで進む。日本語と英語を切り替えられる予約フォーム。海の青とレモン色のスマホ向けページ。">
-<meta name="robots" content="noindex,nofollow">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
 <style>
 /* SOIL Visual Identity（soil_VI_R5.pdf）に合わせる：瀬戸田は Lemon・Port＋共通4色。英字 Beatrice（見出しMedium・本文Regular）、日本語 Zen Kaku Gothic New（見出しBold・本文Medium） */
@@ -41,7 +40,20 @@ img{display:block;max-width:100%}
 .hero h1{font-size:clamp(32px,8.4vw,52px);line-height:1.25;letter-spacing:.03em}
 .hero_lead{margin-top:8px;max-width:34em;font-size:15px}
 </style>
-<p style="background:#fee589;color:#0c344f;font-weight:700;font-size:14px;line-height:1.6;padding:10px 16px;text-align:center" data-t="proto">デザイン試作です。送信しても、まだどこにも届きません。料金も確認前のものです。</p>
+<style>
+.desk{background:var(--primary-color);color:#fff;padding:20px 0}
+.desk h1{font-size:24px;line-height:1.4}.desk p{font-size:14px;margin-top:4px}
+.desk_fields{max-width:620px;margin-inline:auto}
+.is-desk .hero,.is-desk .steps,.is-desk .tour img,.is-desk .bikes img,.is-desk .js_more,.is-desk .js_guest,.is-desk .js_policy,.is-desk #change{display:none!important}
+.is-desk .l_section{padding-block:24px}
+.is-desk .bikes .count{padding-top:10px}
+.is-desk .plan{grid-template-columns:minmax(0,1fr);max-width:620px;margin-inline:auto;gap:24px}
+.is-desk #step-2 .l_inner{max-width:620px}
+.field select{-webkit-appearance:auto!important;appearance:auto!important}
+.u_hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+</style>
+<p class="js_proto" data-t="proto" style="margin:0;padding:8px 16px;background:#fee589;color:#0c344f;text-align:center;font-size:14px"></p>
+<header class="desk js_desk" hidden><div class="l_inner"><h1 class="js_desk-title"></h1><p class="js_desk-lead"></p></div></header>
 <header class="hero" id="top">
   <img class="hero_img" src="img/tatara.jpg" width="1200" height="720" alt="">
   <div class="hero_bar"><div class="l_inner"><span class="hero_brand"><svg viewBox="326.1 208.2 140.4 178.1" role="img" aria-label="SOIL Setoda"><path d="M 396.25 313.29 C 415.56 313.29 431.21 297.63 431.21 278.32 L 429.75 278.32 C 429.75 296.82 414.75 311.82 396.25 311.82 C 377.75 311.82 362.75 296.82 362.75 278.32 L 361.29 278.32 C 361.29 297.63 376.93 313.29 396.25 313.29" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 304.73 C 410.84 304.73 422.66 292.91 422.66 278.32 L 421.19 278.32 C 421.19 292.09 410.03 303.26 396.25 303.26 C 382.47 303.26 371.31 292.09 371.31 278.32 L 369.84 278.32 C 369.84 292.91 381.66 304.73 396.25 304.73" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 296.17 C 406.11 296.17 414.1 288.18 414.1 278.32 L 412.63 278.32 C 412.63 287.37 405.3 294.7 396.25 294.7 C 387.2 294.7 379.87 287.37 379.87 278.32 L 378.4 278.32 C 378.4 288.18 386.39 296.17 396.25 296.17" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 287.61 C 401.38 287.61 405.54 283.45 405.54 278.32 L 404.07 278.32 C 404.07 282.64 400.57 286.14 396.25 286.14 C 391.93 286.14 388.43 282.64 388.43 278.32 L 386.96 278.32 C 386.96 283.45 391.12 287.61 396.25 287.61" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 338.96 C 429.75 338.96 456.89 311.82 456.89 278.32 L 455.42 278.32 C 455.42 311.0 428.94 337.49 396.25 337.49 C 363.56 337.49 337.11 311.0 337.11 278.32 L 335.64 278.32 C 335.64 311.82 362.75 338.96 396.25 338.96" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 321.84 C 420.29 321.84 439.77 302.36 439.77 278.32 L 438.3 278.32 C 438.3 301.55 419.48 320.37 396.25 320.37 C 373.02 320.37 354.2 301.55 354.2 278.32 L 352.73 278.32 C 352.73 302.36 372.21 321.84 396.25 321.84" fill="currentColor" fill-rule="nonzero"/><path d="M 463.98 278.32 C 463.98 315.7 433.66 346.05 396.25 346.05 C 358.84 346.05 328.55 315.73 328.55 278.32 L 327.09 278.32 C 327.09 316.54 358.02 347.52 396.25 347.52 C 434.47 347.52 465.45 316.51 465.45 278.32 Z M 463.98 278.32" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 330.4 C 425.02 330.4 448.33 307.09 448.33 278.32 L 446.86 278.32 C 446.86 306.28 424.21 328.93 396.25 328.93 C 368.29 328.93 345.64 306.28 345.64 278.32 L 344.17 278.32 C 344.17 307.09 367.48 330.4 396.25 330.4" fill="currentColor" fill-rule="nonzero"/><path d="M 404.07 278.39 L 405.54 278.39 C 405.54 273.25 401.38 269.1 396.25 269.1 C 391.12 269.1 386.96 273.25 386.96 278.39 L 388.43 278.39 C 388.43 274.07 391.93 270.56 396.25 270.56 C 400.57 270.56 404.07 274.07 404.07 278.39" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 236.33 C 419.48 236.33 438.3 255.16 438.3 278.39 L 439.77 278.39 C 439.77 254.34 420.29 234.86 396.25 234.86 C 372.21 234.86 352.73 254.34 352.73 278.39 L 354.2 278.39 C 354.2 255.16 373.02 236.33 396.25 236.33" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 253.45 C 410.03 253.45 421.19 264.61 421.19 278.39 L 422.66 278.39 C 422.66 263.8 410.84 251.98 396.25 251.98 C 381.66 251.98 369.84 263.8 369.84 278.39 L 371.31 278.39 C 371.31 264.61 382.47 253.45 396.25 253.45" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 260.54 C 386.39 260.54 378.4 268.53 378.4 278.39 L 379.87 278.39 C 379.87 269.34 387.2 262.01 396.25 262.01 C 405.3 262.01 412.63 269.34 412.63 278.39 L 414.1 278.39 C 414.1 268.53 406.11 260.54 396.25 260.54" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 217.75 C 362.75 217.75 335.61 244.89 335.61 278.39 L 337.08 278.39 C 337.08 245.7 363.56 219.22 396.25 219.22 C 428.94 219.22 455.42 245.7 455.42 278.39 L 456.89 278.39 C 456.89 244.89 429.75 217.75 396.25 217.75" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 209.23 C 358.06 209.23 327.09 240.2 327.09 278.39 L 328.55 278.39 C 328.55 241.01 358.87 210.7 396.25 210.7 C 433.63 210.7 463.98 241.01 463.98 278.42 L 465.45 278.42 C 465.45 240.2 434.44 209.23 396.25 209.23" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 226.31 C 367.48 226.31 344.17 249.62 344.17 278.39 L 345.64 278.39 C 345.64 250.43 368.29 227.77 396.25 227.77 C 424.21 227.77 446.86 250.43 446.86 278.39 L 448.33 278.39 C 448.33 249.62 425.02 226.31 396.25 226.31" fill="currentColor" fill-rule="nonzero"/><path d="M 396.25 243.42 C 376.93 243.42 361.29 259.07 361.29 278.39 L 362.75 278.39 C 362.75 259.88 377.75 244.89 396.25 244.89 C 414.75 244.89 429.75 259.88 429.75 278.39 L 431.21 278.39 C 431.21 259.07 415.56 243.42 396.25 243.42" fill="currentColor" fill-rule="nonzero"/><path d="M 353.74 380.92 C 354.91 382.49 356.16 383.19 358.13 383.19 C 359.88 383.19 360.82 382.32 360.82 381.16 C 360.82 379.61 358.98 379.3 357.05 378.96 C 354.66 378.57 352.34 377.95 352.34 375.21 C 352.34 373.04 354.1 371.2 357.36 371.2 C 359.91 371.2 361.68 372.04 363.14 374.0 L 361.13 375.5 C 360.2 374.07 359.09 373.32 357.14 373.32 C 355.36 373.32 354.49 374.22 354.49 375.25 C 354.49 376.77 356.14 377.04 358.23 377.39 C 360.5 377.8 362.97 378.38 362.97 381.2 C 362.97 383.62 361.12 385.32 357.96 385.32 C 355.15 385.32 353.12 384.31 351.83 382.51 Z M 353.74 380.92" fill="currentColor" fill-rule="nonzero"/><path d="M 367.47 371.43 L 377.54 371.43 L 377.54 373.49 L 369.76 373.49 L 369.76 377.32 L 375.84 377.32 L 375.84 379.08 L 369.76 379.08 L 369.76 383.05 L 377.56 383.05 L 377.56 385.12 L 367.47 385.12 Z M 367.47 371.43" fill="currentColor" fill-rule="nonzero"/><path d="M 381.28 371.43 L 392.35 371.43 L 392.35 373.43 L 387.96 373.43 L 387.96 385.12 L 385.67 385.12 L 385.67 373.43 L 381.28 373.43 Z M 381.28 371.43" fill="currentColor" fill-rule="nonzero"/><path d="M 406.24 378.25 C 406.24 375.44 404.86 373.32 401.96 373.32 C 399.23 373.32 397.71 375.5 397.71 378.25 C 397.71 381.03 399.02 383.21 401.95 383.21 C 404.88 383.21 406.24 381.07 406.24 378.25 M 395.36 378.25 C 395.36 374.48 397.75 371.24 401.96 371.24 C 406.41 371.24 408.59 374.43 408.59 378.25 C 408.59 382.08 406.36 385.31 401.93 385.31 C 397.43 385.31 395.36 382.12 395.36 378.25" fill="currentColor" fill-rule="nonzero"/><path d="M 415.35 373.51 L 415.35 383.04 L 417.73 383.04 C 421.04 383.04 422.54 381.11 422.54 378.11 C 422.54 374.99 420.94 373.51 417.59 373.51 Z M 413.06 371.43 L 417.62 371.43 C 422.33 371.43 424.88 373.75 424.88 378.11 C 424.88 382.18 422.43 385.12 417.73 385.12 L 413.06 385.12 Z M 413.06 371.43" fill="currentColor" fill-rule="nonzero"/><path d="M 431.51 380.56 L 436.6 380.56 L 434.51 375.01 L 434.04 373.53 L 433.55 375.01 Z M 432.75 371.43 L 435.38 371.43 L 440.7 385.12 L 438.3 385.12 L 437.23 382.27 L 430.89 382.27 L 429.84 385.12 L 427.42 385.12 Z M 432.75 371.43" fill="currentColor" fill-rule="nonzero"/></svg></span>
@@ -79,6 +91,14 @@ img{display:block;max-width:100%}
 @media(min-width:768px){.m_cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px}.m_card h3{font-size:17px}}
 @media(min-width:1080px){.m_cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
+<section class="l_section js_desk" id="desk" hidden><div class="l_inner"><div class="fields desk_fields">
+  <fieldset class="field js_staff"><legend>入口<span class="req">必須</span></legend><div class="chips js_ways"></div><p class="field_error" id="way-error" role="alert"></p></fieldset>
+  <fieldset class="field js_partner"><legend>内容<span class="req">必須</span></legend><div class="chips js_kinds"></div><p class="u_note">変更とキャンセルは、ゲスト名と前の実施日を「ご要望・伝えておくこと」に書いてください。</p></fieldset>
+  <div class="field"><label for="by">入力した人<span class="req">必須</span></label><input id="by" autocomplete="off"><p class="field_error" id="by-error" role="alert"></p></div>
+  <div class="field"><label for="pick">体験</label><select id="pick"></select></div>
+  <div class="field js_other"><label for="other">体験の名前<span class="req">必須</span></label><input id="other" autocomplete="off"><p class="field_error" id="other-error" role="alert"></p></div>
+</div></div></section>
+
 <section class="l_section js_step" id="step-1"><div class="l_inner">
   <p class="policy notice" data-t="notice"><strong>送信しただけでは、予約は確定しません。</strong><br>空きを確認して、スタッフから折り返しご連絡します。</p>
   <h2 data-t="h1">どの体験にしますか</h2>
@@ -130,10 +150,12 @@ img{display:block;max-width:100%}
 @media(min-width:768px){.plan{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px}}
 </style>
 <section class="l_section js_step" id="step-2" hidden><div class="l_inner">
+  <p class="policy notice js_arrived" data-t="notice" hidden></p>
   <h2 data-t="h2" tabindex="-1">日時と人数</h2><div style="height:24px"></div>
   <div class="plan"><div class="tour js_tour"></div><div class="fields">
     <div class="field"><label for="date"><span data-t="date">ご希望日</span></label><input type="date" id="date" aria-describedby="date-error date-note"><div class="chips open"><label class="chip"><input type="checkbox" id="dateOpen"><span data-t="dateOpen">日程は未定</span></label></div><p class="field_error" id="date-error" role="alert"></p><p class="u_note" id="date-note"></p></div>
-    <fieldset class="field"><legend data-t="time">開始時間</legend><div class="chips js_times"></div><p class="u_note js_time-note"></p></fieldset>
+    <div class="field js_date2"><label for="date2" data-t="date2">第2希望日（任意）</label><input type="date" id="date2" aria-describedby="date2-error"><p class="field_error" id="date2-error" role="alert"></p></div>
+    <fieldset class="field"><legend data-t="time">開始時間</legend><div class="chips js_times"></div><input type="time" id="timeIn" aria-label="ほかの時間" class="js_desk open" hidden><p class="u_note js_time-note"></p></fieldset>
     <div class="field js_rental"><span class="field_label" data-t="plan">プラン</span><div class="chips js_plans"></div></div>
     <div class="field js_rental"><span class="field_label"><span data-t="bikes">自転車と台数</span></span><div class="bikes js_bikes"></div><p class="u_note" data-t="bikeNote">台数に限りがあり、ご希望に添えない場合があります。</p></div>
     <div class="field js_rental"><label for="height" data-t="height">乗る方の身長</label><input id="height" autocomplete="off"></div>
@@ -147,10 +169,13 @@ img{display:block;max-width:100%}
   <h2 data-t="h3" tabindex="-1">ご連絡先</h2>
   <div class="fields">
     <div class="field"><label for="name"><span data-t="name">お名前</span><span class="req" data-t="req">必須</span></label><input id="name" autocomplete="name" aria-describedby="name-error"><p class="field_error" id="name-error" role="alert"></p></div>
-    <div class="field"><label for="email"><span data-t="email">メールアドレス</span><span class="req" data-t="req">必須</span></label><input id="email" type="email" inputmode="email" autocomplete="email" aria-describedby="email-error"><p class="field_error" id="email-error" role="alert"></p><p class="u_note" data-t="emailNote">折り返しのご連絡に使います。</p></div>
+    <div class="field"><label for="email"><span data-t="email">メールアドレス</span><span class="req js_guest" data-t="req">必須</span></label><input id="email" type="email" inputmode="email" autocomplete="email" aria-describedby="email-error"><p class="field_error" id="email-error" role="alert"></p><p class="u_note js_guest" data-t="emailNote">折り返しのご連絡に使います。</p></div>
     <div class="field"><label for="tel" data-t="tel">電話番号</label><input id="tel" type="tel" autocomplete="tel"></div>
-    <fieldset class="field"><legend data-t="stay">ご宿泊先</legend><div class="chips js_stays"></div></fieldset>
+    <div class="field js_partner" hidden><label for="ref">予約番号・お部屋</label><input id="ref" autocomplete="off"></div>
+    <div class="field js_partner" hidden><label for="amount">金額（税込の合計、決まっていれば）</label><input id="amount" inputmode="numeric" autocomplete="off"></div>
+    <fieldset class="field js_stay"><legend data-t="stay">ご宿泊先</legend><div class="chips js_stays"></div></fieldset>
     <div class="field"><label for="memo" data-t="memo">ご質問・ご要望</label><textarea id="memo"></textarea></div>
+    <div class="u_hp" aria-hidden="true"><label>website<input id="hp" tabindex="-1" autocomplete="off"></label></div>
   </div>
 </div></div></section>
 
@@ -160,16 +185,18 @@ img{display:block;max-width:100%}
 .review dt{color:var(--sub-color);font-size:14px}.review dd{overflow-wrap:anywhere;white-space:pre-line}
 .policy{background:var(--field-color);border-radius:10px;padding:16px 18px;font-size:14px}
 .done{text-align:center;padding-block:24px}.done svg{width:88px;height:88px}.done h2{margin:16px 0 12px}
+.done p{margin-top:16px}.done .policy{text-align:left}.done a{color:inherit;font-size:20px;font-weight:700}.call{border:1px solid var(--deep-color);border-radius:10px;padding:14px}.js_sum{text-align:left;margin-top:32px}.js_sum h3{font-size:18px}
 .done button{margin-top:28px;min-height:52px;padding:0 28px;border:1px solid var(--primary-color);border-radius:26px;background:#fff;color:var(--primary-color);font-weight:700}
 </style>
 <section class="l_section js_step" id="step-4" hidden><div class="l_inner"><div class="contact">
   <h2 data-t="h4" tabindex="-1">この内容でよろしいですか</h2><dl class="review js_review"></dl>
-  <p class="policy" data-t="policy"><strong>まだ予約は確定していません。</strong><br>空きを確認して、スタッフから折り返しご連絡します。そのやり取りで予約が確定します。催行側の都合や天候により、中止になることがあります。</p>
+  <p class="policy js_policy" data-t="policy"><strong>まだ予約は確定していません。</strong><br>空きを確認して、スタッフから折り返しご連絡します。そのやり取りで予約が確定します。催行側の都合や天候により、中止になることがあります。</p>
+  <p class="u_note js_guest" style="margin-top:12px"><span data-t="privacy"></span><a href="https://soilis.co/privacy-policy/" target="_blank" rel="noopener" data-t="privacyLink" style="color:inherit"></a></p>
   <p class="field_error" id="send-error" role="alert"></p>
 </div></div></section>
 <section class="l_section js_step" id="step-5" hidden><div class="l_inner"><div class="contact done">
   <svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="44" fill="#fee589"/><path d="M26 45l13 13 24-27" fill="none" stroke="#0c344f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <h2 tabindex="-1" class="js_done-title"></h2><p class="js_done-text"></p><button type="button" id="restart" data-t="restart">最初に戻る</button>
+  <h2 tabindex="-1" class="js_done-title"></h2><p class="policy js_done-text"></p><p class="call js_near" hidden><span data-t="near"></span><br><a href="tel:0845-25-6111">0845-25-6111</a></p><p class="js_copy" data-t="copy" hidden></p><p class="js_far"><span data-t="callUs"></span><br><a href="tel:0845-25-6111">0845-25-6111</a></p><div class="js_sum"><h3 data-t="sum"></h3><dl class="review js_review2"></dl></div><button type="button" id="restart" data-t="restart">最初に戻る</button>
 </div></div></section>
 
 <style>
@@ -184,7 +211,7 @@ img{display:block;max-width:100%}
 </style>
 <div class="bar js_bar"><div class="l_inner"><button type="button" class="bar_back" id="back" data-t="back" hidden>戻る</button><span class="bar_pick js_pick" aria-live="polite"></span><button type="submit" class="bar_next" id="next"></button></div></div>
 </form>
-<footer class="foot"><div class="l_inner"><p>SOIL Setoda　<a href="tel:0845-25-6111">0845-25-6111</a></p><p data-t="proto">デザイン試作です。送信しても、まだどこにも届きません。</p></div></footer>
+<footer class="foot"><div class="l_inner"><p>SOIL Setoda　<a href="tel:0845-25-6111">0845-25-6111</a></p><p class="js_proto" data-t="proto">デザイン試作です。送信しても、まだどこにも届きません。</p></div></footer>
 
 <script>{
 // 本番でつなぐとき：受け取り側（Apps Script など）のURLを入れる。空のあいだは送信しない
@@ -192,10 +219,10 @@ const ENDPOINT='';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const T={
-ja:{title:'アクティビティ<br>お問い合わせ',lead:'気になる体験を選んで、お気軽にお問い合わせください。日程や人数は未定でも大丈夫です。',s1:'体験を選ぶ',s2:'日時と人数',s3:'連絡先',h1:'どの体験にしますか',h2:'日時と人数',h3:'ご連絡先',h4:'この内容でよろしいですか',undecided:'まだ決めていない・質問だけしたい',req:'必須',date:'ご希望日',time:'開始時間',plan:'プラン',bikes:'自転車と台数',bikeNote:'台数に限りがあり、ご希望に添えない場合があります。',height:'乗る方の身長',people:'人数',name:'お名前',email:'メールアドレス',emailNote:'折り返しのご連絡に使います。',tel:'電話番号',stay:'ご宿泊先',memo:'ご質問・ご要望',policy:'<strong>まだ予約は確定していません。</strong><br>空きを確認して、スタッフから折り返しご連絡します。そのやり取りで予約が確定します。催行側の都合や天候により、中止になることがあります。',restart:'最初に戻る',notice:'<strong>送信しただけでは、予約は確定しません。</strong><br>空きを確認して、スタッフから折り返しご連絡します。',exp:'体験',more:'＋ ほかにも気になる体験がある',extra:'ほかに気になる体験',dateOpen:'日程は未定',peopleOpen:'人数は未定',openNote:'候補日があれば、このあとの質問欄にお書きください。',back:'戻る',proto:'デザイン試作です。送信しても、まだどこにも届きません。料金も確認前のものです。',
-next:'次へ',check:'確認する',send:'問い合わせを送る',pickNone:'体験を選んでください',change:'体験を選び直す',lSeason:'時期',lTime:'時間',lPrice:'料金',lInc:'含むもの',lCut:'受付締切',lNote:'ご案内',adult:'大人',kid:'お子さま',any:'未定',cut:(d,h)=>(d===1?'前日':d+'日前')+h+'まで',eDate:'ご希望日を選ぶか、「日程は未定」を押してください',eSoon:'受付締切を過ぎています。もう少し先の日をお選びください',eSeason:s=>`この体験の時期は${s}です。別の日をお選びください`,ePeople:'人数を入れるか、「人数は未定」を押してください',eName:'お名前を入れてください',eEmail:'メールアドレスをご確認ください',min2:'2名から催行します。',over:'5名以上の場合は、空きを確認してご相談させてください。',unit:'名',bikeUnit:'台',sunTime:'季節により時間が変わります。',doneT:'試作の送信まで進みました',doneP:'本番では、ここに「まだ予約は確定していません。スタッフから折り返しご連絡します」と出ます。今は、どこにも送っていません。',liveT:'お問い合わせを受け付けました',liveP:'まだ予約は確定していません。空きを確認して、スタッフから折り返しご連絡します。',eSend:'送信できませんでした。時間をおいてもう一度お試しいただくか、お電話ください。',minus:'減らす',plus:'増やす',heightPh:'例：165cm、150cm'},
-en:{title:'Ask about<br>activities',lead:'Choose what interests you and send us an inquiry. You do not need to know your dates or group size yet.',s1:'Experience',s2:'Date & group',s3:'Contact',h1:'What would you like to do?',h2:'Date and group',h3:'Your contact details',h4:'Does everything look right?',undecided:'Not decided yet, or just a question',req:'Required',date:'Preferred date',time:'Start time',plan:'Rental length',bikes:'Bikes',bikeNote:'Numbers are limited, so your first choice may not be available.',height:'Height of each rider',people:'Group size',name:'Full name',email:'Email',emailNote:'We will use this to get back to you.',tel:'Phone number',stay:'Where are you staying?',memo:'Questions or requests',policy:'<strong>This is not a confirmed booking yet.</strong><br>Our staff will check availability and get back to you to confirm. Activities may be cancelled due to weather or operational reasons.',restart:'Back to start',notice:'<strong>Sending this form does not confirm a booking.</strong><br>Our staff will check availability and get back to you.',exp:'Experience',more:'+ I am interested in other activities too',extra:'Also interested in',dateOpen:'I have not decided on a date',peopleOpen:'Group size not decided',openNote:'If you have dates in mind, add them under questions on the next page.',back:'Back',proto:'Design prototype. Nothing you submit is sent anywhere yet, and prices are not final.',
-next:'Next',check:'Review',send:'Send inquiry',pickNone:'Choose an experience',change:'Choose another',lSeason:'Season',lTime:'Time',lPrice:'Price',lInc:'Included',lCut:'Contact us by',lNote:'Notes',adult:'Adults',kid:'Children',any:'Not sure',cut:(d,h)=>`${h}, ${d} day${d>1?'s':''} before`,eDate:'Choose a date, or tell us you have not decided',eSoon:'We can no longer take inquiries for this date. Please choose a later date',eSeason:s=>`This experience runs ${s}. Please choose another date`,ePeople:'Enter your group size, or tell us you have not decided',eName:'Please enter your name',eEmail:'Please check your email address',min2:'Minimum 2 guests.',over:'For 5 or more guests, we will check what we can arrange.',unit:'',bikeUnit:'',sunTime:'Times change with the season.',doneT:'You reached the end of the prototype',doneP:'In the live version, guests are told here that the booking is not confirmed yet and that our staff will get back to them. Nothing was sent.',liveT:'We have received your inquiry',liveP:'Your booking is not confirmed yet. Our staff will check availability and get back to you.',eSend:'We could not send your inquiry. Please try again later or call us.',minus:'Fewer',plus:'More',heightPh:'e.g. 165cm, 150cm'}};
+ja:{title:'アクティビティ<br>お問い合わせ',lead:'気になる体験を選んで、お気軽にお問い合わせください。日程や人数は未定でも大丈夫です。',s1:'体験を選ぶ',s2:'日時と人数',s3:'連絡先',h1:'どの体験にしますか',h2:'日時と人数',h3:'ご連絡先',h4:'この内容でよろしいですか',undecided:'まだ決めていない・質問だけしたい',req:'必須',date:'第1希望日',time:'開始時間',plan:'プラン',bikes:'自転車と台数',bikeNote:'台数に限りがあり、ご希望に添えない場合があります。',height:'乗る方の身長',people:'人数',name:'お名前',email:'メールアドレス',emailNote:'折り返しのご連絡に使います。',tel:'電話番号（任意）',stay:'ご宿泊先',memo:'ご質問・ご要望（任意）',policy:'<strong>ご予約はまだ確定しておりません。</strong><br>SOIL Setodaからのご連絡をもって確定となります。催行側の都合や天候により、中止になることがあります。',restart:'ほかの体験を見る',notice:'<strong>送信の時点では、ご予約は確定しておりません。</strong><br>空き状況を確認のうえ、SOIL Setodaよりご連絡いたします。',exp:'体験',more:'＋ ほかにも気になる体験がある',extra:'ほかに気になる体験',dateOpen:'日程はまだ決まっていない',peopleOpen:'人数は未定',openNote:'候補日があれば、このあとの質問欄にお書きください。',back:'戻る',proto:'デザイン試作です。送信しても、まだどこにも届きません。',
+date2:'第2希望日（任意）',privacy:'いただいた情報は、お問い合わせへのご連絡に使います。',privacyLink:'プライバシーポリシー',copy:'お問い合わせ内容の控えを、ご入力いただいたメールアドレスへお送りしました。',callUs:'ご変更やお急ぎの場合は、お電話でも承ります。',near:'ご希望日が近いため、お電話でもご確認いただけます。',sum:'お問い合わせ内容',leadPicked:'日程や人数は未定でも大丈夫です。お気軽にお問い合わせください。',next:'次へ',check:'確認する',send:'問い合わせを送る',pickNone:'体験を選んでください',change:'体験を選び直す',lSeason:'時期',lTime:'時間',lPrice:'料金',lInc:'含むもの',lCut:'受付締切',lNote:'ご案内',adult:'大人',kid:'お子さま',any:'相談したい',cut:(d,h)=>(d===1?'前日':d+'日前')+h+'まで',eDate:'ご希望日をお選びいただくか、「日程はまだ決まっていない」にチェックをお願いいたします。',eSoon:'受付締切を過ぎています。もう少し先の日をお選びください',eSeason:s=>`この体験の時期は${s}です。別の日をお選びください`,ePeople:'人数を入れるか、「人数は未定」を押してください',eName:'お名前をご入力ください。',eEmail:'メールアドレスをご確認ください。',min2:'2名から催行します。',over:'5名以上の場合は、空きを確認してご相談させてください。',unit:'名',bikeUnit:'台',sunTime:'季節により時間が変わります。',doneT:'試作の送信まで進みました',doneP:'本番では、ここに「まだ予約は確定していません。スタッフから折り返しご連絡します」と出ます。今は、どこにも送っていません。',liveT:'お問い合わせを承りました',liveP:'<strong>ご予約はまだ確定しておりません。</strong><br>空き状況を確認のうえ、2日以内にSOIL Setodaよりご連絡いたします。',eSend:'送信できませんでした。時間をおいてもう一度お試しいただくか、お電話ください。',minus:'減らす',plus:'増やす',heightPh:'例：172cm、158cm'},
+en:{title:'Ask about<br>activities',lead:'Choose what interests you and send us an inquiry. You do not need to know your dates or group size yet.',s1:'Experience',s2:'Date & group',s3:'Contact',h1:'What would you like to do?',h2:'Date and group',h3:'Your contact details',h4:'Does everything look right?',undecided:'Not decided yet, or just a question',req:'Required',date:'First choice',time:'Start time',plan:'Rental length',bikes:'Bikes',bikeNote:'Numbers are limited, so your first choice may not be available.',height:'Height of each rider',people:'Group size',name:'Full name',email:'Email',emailNote:'We will use this to get back to you.',tel:'Phone number (optional)',stay:'Where are you staying?',memo:'Questions or requests (optional)',policy:'<strong>This is not a confirmed booking yet.</strong><br>Our staff will check availability and get back to you to confirm. Activities may be cancelled due to weather or operational reasons.',restart:'See other activities',notice:'<strong>Sending this form does not confirm a booking.</strong><br>Our staff will check availability and get back to you.',exp:'Experience',more:'+ I am interested in other activities too',extra:'Also interested in',dateOpen:'I have not decided on a date',peopleOpen:'Group size not decided',openNote:'If you have dates in mind, add them under questions on the next page.',back:'Back',proto:'Design prototype. Nothing you submit is sent anywhere yet.',
+date2:'Second choice (optional)',privacy:'We use your details only to reply to your inquiry.',privacyLink:'Privacy policy',copy:'We have emailed you a copy of your inquiry.',callUs:'To make a change, or if it is urgent, please call us.',near:'Your date is coming up soon, so you are also welcome to call us.',sum:'Your inquiry',leadPicked:'You do not need to know your dates or group size yet. Send us an inquiry any time.',next:'Next',check:'Review',send:'Send inquiry',pickNone:'Choose an experience',change:'Choose another',lSeason:'Season',lTime:'Time',lPrice:'Price',lInc:'Included',lCut:'Contact us by',lNote:'Notes',adult:'Adults',kid:'Children',any:'Ask us',cut:(d,h)=>`${h}, ${d} day${d>1?'s':''} before`,eDate:'Choose a date, or tell us you have not decided',eSoon:'We can no longer take inquiries for this date. Please choose a later date',eSeason:s=>`This experience runs ${s}. Please choose another date`,ePeople:'Enter your group size, or tell us you have not decided',eName:'Please enter your name',eEmail:'Please check your email address',min2:'Minimum 2 guests.',over:'For 5 or more guests, we will check what we can arrange.',unit:'',bikeUnit:'',sunTime:'Times change with the season.',doneT:'You reached the end of the prototype',doneP:'In the live version, guests are told here that the booking is not confirmed yet and that our staff will get back to them. Nothing was sent.',liveT:'We have received your inquiry',liveP:'<strong>Your booking is not confirmed yet.</strong><br>We will check availability and get back to you within two days.',eSend:'We could not send your inquiry. Please try again later or call us.',minus:'Fewer',plus:'More',heightPh:'e.g. 165cm, 150cm'}};
 const CAT=[['all','すべて','All'],['cycle','サイクリング','Cycling'],['farm','収穫','Harvest'],['culture','神社・文化','Culture'],['sea','海・アクティブ','Sea & active']];
 const Y=['通年','year-round'],H=(a,b)=>Array.from({length:b-a+1},(_,i)=>String(a+i).padStart(2,'0')+':00');
 // 内容と料金：「SOIL Setoda web」シートの Activities タブより
@@ -229,8 +256,14 @@ const BIKES=[
 const PLANS=[['3時間','3 hours'],['1日','1 day'],['未定','Not sure']];
 const STAYS=['SOIL Setoda','Azumi Setoda',['ほかの宿','Elsewhere'],['日帰り','Day trip']];
 const ZONES=[['午前','Morning'],['午後','Afternoon']];
-let S={lang:'ja',step:1,more:false,extra:[],cat:'all',tour:'',date:'',dateOpen:false,peopleOpen:false,time:'',plan:'',bikes:{},adult:2,kid:0,name:'',email:'',tel:'',height:'',stay:'',memo:''};
-const L=()=>S.lang==='en'?1:0,t=k=>T[S.lang][k],tour=()=>TOURS.find(x=>x.id===S.tour);
+// ウェブの体験ページの番号（soilis.co/setoda/activities/番号/）。「#29」「#29-en」で、その体験を選んだ状態で開く
+const WEB={22:'rental',25:'oyamazumi',26:'tatara',29:'lemon',30:'winery',31:'zazen',32:'fishing',33:'onomichi',34:'bonfire',35:'walk',36:'cruise',37:'sunsetsup',38:'sup',39:'lemonride',40:'trek'};
+// 入力する人ごとの入口。「#staff」「#azumi」「#nah」で開く。項目と並び順はゲスト用と同じ
+const DESK={staff:{title:'電話・店頭の受付',lead:'ゲストの代わりに入力します。まだ予約は確定しません。'},azumi:{title:'Azumi Setoda 予約の入力',lead:'SOIL Setoda に届きます。空きを確認して、折り返しご連絡します。',way:'Azumi',stay:'Azumi Setoda'},nah:{title:'NOT A HOTEL 予約の入力',lead:'SOIL Setoda に届きます。空きを確認して、折り返しご連絡します。',way:'NAH',stay:'NOT A HOTEL'}};
+const WAYS=['電話','店頭','メール','LINE','DM'],KINDS=['新規','変更','キャンセル'];
+const store={get(){try{return localStorage.getItem('by')||'';}catch(e){return'';}},set(v){try{localStorage.setItem('by',v);}catch(e){}}};
+let S={mode:'',arrived:false,way:'',kind:'新規',by:'',other:'',ref:'',amount:'',hp:'',sid:'',no:'',lang:'ja',step:1,more:false,extra:[],cat:'all',tour:'',date:'',date2:'',mail:false,dateOpen:false,peopleOpen:false,time:'',plan:'',bikes:{},adult:2,kid:0,name:'',email:'',tel:'',height:'',stay:'',memo:''};
+const L=()=>S.lang==='en'?1:0,t=k=>T[S.lang][k],tour=()=>TOURS.find(x=>x.id===S.tour),desk=()=>DESK[S.mode];
 const pair=v=>Array.isArray(v)?v:[v,v];
 const jst=()=>new Date(new Intl.DateTimeFormat('sv',{timeZone:'Asia/Tokyo',dateStyle:'short',timeStyle:'medium'}).format(new Date()).replace(' ','T')+'Z');
 function minDate(x){const c=x?x.cut:[1,'17:00'],n=jst(),late=n.toISOString().slice(11,16)>c[1];n.setUTCDate(n.getUTCDate()+c[0]+(late?1:0));return n.toISOString().slice(0,10);}
@@ -259,12 +292,13 @@ function plan(){
   const ts=x&&x.t?x.t:null;
   const opts=ts?ts.map(v=>[v,v.replace(/^0/,'')]):ZONES.map(z=>[z[0],z[l]]);
   $('.js_times').innerHTML=opts.concat([['未定',t('any')]]).map((o,i)=>chip('time',o[0],o[1],i)).join('');
-  $('.js_times').closest('fieldset').hidden=!!(ts&&!ts.length);
+  $('.js_times').closest('fieldset').hidden=!desk()&&!!(ts&&!ts.length);
   $('.js_time-note').textContent=x&&x.sun?t('sunTime'):'';
   $('.js_plans').innerHTML=PLANS.map((p,i)=>chip('plan',p[0],p[l],i)).join('');
-  $('#date').min=minDate(x);
-  $('#date').disabled=S.dateOpen;$('#dateOpen').checked=S.dateOpen;$('#peopleOpen').checked=S.peopleOpen;
+  $('#date').min=desk()?'':minDate(x);$('#timeIn').value=/^\d/.test(S.time)&&!(ts||[]).includes(S.time)?S.time:'';
+  $('#date').disabled=S.dateOpen;$('.js_date2').hidden=S.dateOpen;$('#date2').min=$('#date').min;$('#dateOpen').checked=S.dateOpen;$('#peopleOpen').checked=S.peopleOpen;
   $('#date-note').textContent=S.dateOpen?t('openNote'):x?[t('lCut')+(l?': ':'：')+t('cut')(...x.cut),x.sun&&!x.t.length?t('sunTime'):''].filter(Boolean).join(l?'. ':'。'):'';
+  if(desk()&&S.date&&!S.dateOpen&&deskWarn())$('#date-note').textContent=deskWarn();
   $('.js_more').hidden=!x;$('#more').hidden=S.more;$('.js_extras').hidden=!S.more;
   $('.js_extra-list').innerHTML=TOURS.filter(q=>q.id!==S.tour).map(q=>`<label class="chip"><input type="checkbox" name="extra" id="extra-${q.id}" value="${q.id}" ${S.extra.includes(q.id)?'checked':''}><span>${q.n[l]}${q.m?(l?' ('+q.s[1]+')':'（'+q.s[0]+'）'):''}</span></label>`).join('');
   counts();
@@ -272,7 +306,7 @@ function plan(){
 // 予約一覧に入れる形。キーは管理ツールの inquiryRecord_ が読む質問名と同じ
 function payload(){
   const x=tour(),r=x&&x.id==='rental',b=Object.entries(S.bikes).filter(e=>e[1]);
-  const o={'アクティビティ':x?(r?'レンタサイクル':x.n[0]):'未定','ご希望日':S.dateOpen?'':S.date,'参加人数（大人）':S.peopleOpen?'未定':S.adult+'名','参加人数（お子さま）':S.peopleOpen?'未定':S.kid+'名','氏名':S.name.trim(),'メールアドレス':S.email.trim(),'電話番号':S.tel.trim(),'ご宿泊':S.stay,'言語':S.lang==='en'?'英語':'日本語'};
+  const d=desk(),o={'入口':d?d.way||S.way:'ゲスト','受付した人':d?S.by.trim():'','依頼の種類':d&&d.way?S.kind:'新規','予約番号・お部屋':d&&d.way?S.ref.trim():'','金額（税込）':d&&d.way?S.amount.trim():'','送信ID':S.sid,'表示名':x?x.n[L()]:'',hp:S.hp,'アクティビティ':x?(r?'レンタサイクル':x.n[0]):S.tour==='other'?S.other.trim():'未定','ご希望日':S.dateOpen?'':S.date,'第2希望日':S.dateOpen?'':S.date2,'参加人数（大人）':S.peopleOpen?'未定':S.adult+'名','参加人数（お子さま）':S.peopleOpen?'未定':S.kid+'名','氏名':S.name.trim(),'メールアドレス':S.email.trim(),'電話番号':S.tel.trim(),'ご宿泊':d&&d.stay||S.stay,'言語':d?'':S.lang==='en'?'英語':'日本語'};
   if(/^\d/.test(S.time))o['ご希望の開始時間（目安）']=S.time;else if(S.time)o['ご希望の時間帯']=S.time;
   const ex=TOURS.filter(q=>S.extra.includes(q.id)).map(q=>q.n[0]);
   const memo=[ex.length?'ほかに気になる体験：'+ex.join('、'):'',S.memo.trim()].filter(Boolean).join('\n');
@@ -283,13 +317,14 @@ function review(){
   const x=tour(),l=L(),lab=(list,v)=>{const f=list.map(pair).find(p=>p[0]===v);return f?f[l]:v;};
   const n=[[S.adult,'adult'],[S.kid,'kid']].filter(a=>a[0]).map(a=>l?`${t(a[1])}: ${a[0]}`:`${t(a[1])}${a[0]}名`).join(l?', ':'、');
   const b=BIKES.filter(q=>S.bikes[q[0]]).map(q=>`${l&&q[3]||q[0]} × ${S.bikes[q[0]]}`).join('\n'),r=x&&x.id==='rental';
-  const rows=[['exp',x?x.n[l]:t('any')],['extra',TOURS.filter(q=>S.extra.includes(q.id)).map(q=>q.n[l]).join('\n')],['date',S.dateOpen?t('any'):showDate(S.date)],['time',/^\d/.test(S.time)?S.time.replace(/^0/,''):S.time==='未定'?t('any'):lab(ZONES,S.time)],['plan',r&&lab(PLANS,S.plan)],['bikes',r&&b],['height',r&&S.height],['people',S.peopleOpen?t('any'):n],['name',S.name],['email',S.email],['tel',S.tel],['stay',lab(STAYS,S.stay)],['memo',S.memo]].filter(q=>q[1]);
-  $('.js_review').innerHTML=rows.map(q=>`<div><dt>${t(q[0])}</dt><dd>${esc(q[1])}</dd></div>`).join('');
+  const d=desk(),pre=d?[[d.way?'内容':'入口',d.way?S.kind:S.way],['入力した人',S.by]]:[],post=d&&d.way?[['予約番号・お部屋',S.ref],['金額（税込）',S.amount]]:[];
+  const rows=[...pre,['exp',x?x.n[l]:S.tour==='other'?S.other:t('any')],['extra',TOURS.filter(q=>S.extra.includes(q.id)).map(q=>q.n[l]).join('\n')],['date',S.dateOpen?t('dateOpen'):showDate(S.date)],['date2',!S.dateOpen&&showDate(S.date2)],['time',/^\d/.test(S.time)?S.time.replace(/^0/,''):S.time==='未定'?t('any'):lab(ZONES,S.time)],['plan',r&&lab(PLANS,S.plan)],['bikes',r&&b],['height',r&&S.height],['people',S.peopleOpen?t('any'):n],['name',S.name],['email',S.email],['tel',S.tel],...post,['stay',d&&d.stay||lab(STAYS,S.stay)],['memo',S.memo]].filter(q=>q[1]);
+  $('.js_review').innerHTML=$('.js_review2').innerHTML=rows.map(q=>`<div><dt>${t(q[0])||q[0]}</dt><dd>${esc(q[1])}</dd></div>`).join('');
 }
 function bar(){
   const x=tour();$('.js_bar').hidden=S.step>4;$('#back').hidden=S.step===1;
-  $('.js_pick').textContent=S.step===1?(x?x.n[L()]:t('pickNone')):'';
-  $('#next').textContent=S.step===4?t('send'):S.step===3?t('check'):t('next');$('#next').disabled=S.step===1&&!x;
+  $('.js_pick').textContent=S.step===1?(x?x.n[L()]:t('pickNone')):'';if(desk())$('#back').hidden=S.step!==4;
+  $('#next').textContent=S.step===4?(desk()?'送信する':t('send')):S.step===3?t('check'):t('next');$('#next').disabled=S.step===1&&!x;
 }
 function render(){
   document.documentElement.lang=S.lang;
@@ -297,46 +332,80 @@ function render(){
   $$('.js_lang').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
   $$('.steps li').forEach((e,i)=>{if(Math.min(S.step,3)===i+1)e.setAttribute('aria-current','step');else e.removeAttribute('aria-current');});
   $$('.js_step').forEach((e,i)=>{e.hidden=S.step!==i+1;});
-  ['date','height','name','email','tel','memo'].forEach(k=>{$('#'+k).value=S[k];});
+  const d=desk();document.body.classList.toggle('is-desk',!!d);$$('.js_desk').forEach(e=>{e.hidden=!d;});
+  $('.js_arrived').hidden=!S.arrived;if(S.arrived)$('.hero_lead').textContent=t('leadPicked');
+  $('.js_proto').hidden=!!ENDPOINT;
+  if(d){
+    $('#desk').hidden=$('#step-2').hidden=$('#step-3').hidden=S.step>3;
+    $('.js_desk-title').textContent=d.title;$('.js_desk-lead').textContent=d.lead;
+    $$('.js_staff').forEach(e=>{e.hidden=!!d.way;});$$('.js_partner').forEach(e=>{e.hidden=!d.way;});$('.js_stay').hidden=!!d.stay;
+    $('.js_ways').innerHTML=WAYS.map((w,i)=>chip('way',w,w,i)).join('');$('.js_kinds').innerHTML=KINDS.map((w,i)=>chip('kind',w,w,i)).join('');
+    $('#pick').innerHTML=[['','未定・質問だけ'],...TOURS.map(x=>[x.id,x.n[0]]),['other','その他（名前を入力）']].map(o=>`<option value="${o[0]}" ${S.tour===o[0]?'selected':''}>${esc(o[1])}</option>`).join('');
+    $('.js_other').hidden=S.tour!=='other';['by','other','ref','amount'].forEach(k=>{$('#'+k).value=S[k];});
+    $('[data-t=name]').textContent='ゲストのお名前';$('[data-t=memo]').textContent='ご要望・伝えておくこと';
+  }
+  ['date','date2','height','name','email','tel','memo'].forEach(k=>{$('#'+k).value=S[k];});
   $('#height').placeholder=t('heightPh');
   $('.js_stays').innerHTML=STAYS.map(pair).map((s,i)=>chip('stay',s[0],s[L()],i)).join('');
-  $('.js_done-title').textContent=t(ENDPOINT?'liveT':'doneT');$('.js_done-text').textContent=t(ENDPOINT?'liveP':'doneP');
-  cards();plan();if(S.step===4)review();bar();
+  $('.js_done-title').textContent=d&&ENDPOINT?'受け付けました':t(ENDPOINT?'liveT':'doneT');$('.js_done-text').innerHTML=(d?(ENDPOINT?'Slackに通知が出て、予約一覧に入ります。まだ予約は確定していません。':'今は、どこにも送っていません。本番では、Slackに通知が出て予約一覧に入ります。'):t(ENDPOINT?'liveP':'doneP'))+(S.no?(L()?' Reference: ':' 受付番号：')+S.no:'');
+  const near=!d&&!!S.date&&!S.dateOpen&&(new Date(S.date+'T00:00Z')-new Date(jst().toISOString().slice(0,10)+'T00:00Z'))/864e5<=2;
+  $('.js_near').hidden=!near;$('.js_far').hidden=!!d||near;$('.js_copy').hidden=!S.mail;$('.js_sum').hidden=!!d;
+  if(d)$('#restart').textContent='続けて入力する';
+  cards();plan();if(S.step>3)review();bar();
 }
 function err(id,msg){const f=$('#'+id),e=$('#'+id+'-error');e.textContent=msg||'';if(f)f.setAttribute('aria-invalid',!!msg);return msg?(f||e):null;}
-function dateError(){const x=tour();if(S.dateOpen)return'';if(!S.date)return t('eDate');if(S.date<minDate(x))return t('eSoon');const mo=+S.date.slice(5,7);if(x&&x.m&&(!x.m.includes(mo)||x.id==='winery'&&mo===8&&+S.date.slice(8)>15))return t('eSeason')(x.s[L()]);return'';}
+// スタッフ・Azumi・NAH の入力は、締切や時期で止めずに知らせるだけにする
+const date2Error=()=>S.date2&&!S.dateOpen?dateError(false,S.date2):'';
+const deskWarn=()=>{const m=dateError(true);return !m?'':m===t('eSoon')?'受付締切を過ぎています。受けられるか、担当に確認してください':'この体験の時期（'+tour().s[0]+'）から外れています。担当に確認してください';};
+function dateError(strict,v=S.date){const x=tour();if(S.dateOpen)return'';if(!v)return t('eDate');if(desk()&&strict!==true)return'';if(v<minDate(x))return t('eSoon');const mo=+v.slice(5,7);if(x&&x.m&&(!x.m.includes(mo)||x.id==='winery'&&mo===8&&+v.slice(8)>15))return t('eSeason')(x.s[L()]);return'';}
 function valid(){
   let bad=[];
-  if(S.step===2)bad=[err('date',dateError()),err('people',S.peopleOpen||S.adult+S.kid?'':t('ePeople'))];
-  if(S.step===3)bad=[err('name',S.name.trim()?'':t('eName')),err('email',/^\S+@\S+\.\S+$/.test(S.email.trim())?'':t('eEmail'))];
+  if(desk()){if(S.step<4)bad=[err('way',desk().way||S.way?'':'入口を選んでください'),err('by',S.by.trim()?'':'入力した人の名前を入れてください'),err('other',S.tour!=='other'||S.other.trim()?'':'体験の名前を入れてください'),err('date',dateError()),err('people',S.peopleOpen||S.adult+S.kid?'':t('ePeople')),err('name',S.name.trim()?'':t('eName')),err('email',!S.email.trim()||/^\S+@\S+\.\S+$/.test(S.email.trim())?'':t('eEmail'))];}
+  else if(S.step===2)bad=[err('date',dateError()),err('date2',date2Error()),err('people',S.peopleOpen||S.adult+S.kid?'':t('ePeople'))];
+  else if(S.step===3)bad=[err('name',S.name.trim()?'':t('eName')),err('email',/^\S+@\S+\.\S+$/.test(S.email.trim())?'':t('eEmail'))];
   const f=bad.find(Boolean);if(f){f.scrollIntoView({block:'center'});if(f.focus)f.focus({preventScroll:true});}return!f;
 }
-function go(n){S.step=n;['date','people','name','email'].forEach(k=>err(k,''));render();$('.steps').scrollIntoView();const h=$(`#step-${n} h2[tabindex]`);if(h)h.focus({preventScroll:true});save();}
+function go(n){S.step=n;if(n===5&&desk()&&parent!==window)parent.postMessage(ENDPOINT?{type:'inquiry'}:{type:'inquiry',p:payload()},'*');['date','date2','people','name','email','way','by','other'].forEach(k=>err(k,''));render();desk()?scrollTo(0,0):$('.steps').scrollIntoView();const h=$(`#step-${n} h2[tabindex]`);if(h)h.focus({preventScroll:true});save();}
 const save=()=>window.claude?.hot?.snapshot?.(()=>S);
 async function send(){
+  if(desk())store.set(S.by.trim());
   if(!ENDPOINT)return go(5);
-  $('#next').disabled=true;$('#send-error').textContent='';
-  try{const r=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(payload())});if(!r.ok)throw 0;go(5);}catch(e){$('#send-error').textContent=t('eSend');$('#next').disabled=false;}
+  // 同じ内容をもう一度送っても1件になるよう、内容を直すまで同じ送信IDを使う
+  if(!S.sid)S.sid=Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+  $('#next').disabled=$('#back').disabled=true;$('#send-error').textContent='';
+  const ab=new AbortController(),tm=setTimeout(()=>ab.abort(),30000);
+  try{const r=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(payload()),signal:ab.signal}),j=await r.json();if(!j.ok)throw 0;S.no=/^S\d+$/.test(j.no)?j.no:'';S.mail=!!j.mail;S.sid='';go(5);}catch(e){$('#send-error').textContent=t('eSend');}
+  clearTimeout(tm);$('#next').disabled=$('#back').disabled=false;
 }
-$('#form').addEventListener('submit',e=>{e.preventDefault();if(S.step===1&&!S.tour)return;if(!valid())return;S.step===4?send():go(S.step+1);});
+$('#form').addEventListener('submit',e=>{e.preventDefault();if(S.step===1&&!S.tour)return;if(!valid())return;S.step===4?send():go(desk()?4:S.step+1);});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.lang){S.lang=b.dataset.lang;render();}
   else if(b.dataset.cat){S.cat=b.dataset.cat;cards();$('#cat-'+S.cat).focus();}
-  else if(b.dataset.key){const k=b.dataset.key,by=+b.dataset.by,id=b.id;if(k.startsWith('b:')){const n=k.slice(2);S.bikes[n]=Math.max(0,(S.bikes[n]||0)+by);}else S[k]=Math.max(0,S[k]+by);counts();err('people','');const f=$('#'+id);(f.disabled?f.parentNode.querySelector('button:not(:disabled)'):f).focus();}
+  else if(b.dataset.key){S.sid='';const k=b.dataset.key,by=+b.dataset.by,id=b.id;if(k.startsWith('b:')){const n=k.slice(2);S.bikes[n]=Math.max(0,(S.bikes[n]||0)+by);}else S[k]=Math.max(0,S[k]+by);counts();err('people','');const f=$('#'+id);(f.disabled?f.parentNode.querySelector('button:not(:disabled)'):f).focus();}
   else if(b.id==='undecided'){S={...S,more:false,extra:[],tour:'',time:'',ask:true,dateOpen:true,peopleOpen:true};go(3);}
   else if(b.id==='more'){S.more=true;plan();$('.js_extra-list input').focus();}
   else if(b.id==='change')go(1);
   else if(b.id==='back')go(S.step-1);
-  else if(b.id==='restart'){S={...S,ask:false,more:false,extra:[],tour:'',date:'',dateOpen:false,peopleOpen:false,time:'',plan:'',bikes:{},adult:2,kid:0,name:'',email:'',tel:'',height:'',stay:'',memo:''};go(1);}
+  else if(b.id==='restart'){const m=desk();S={...S,arrived:false,way:'',kind:'新規',other:'',ref:'',amount:'',sid:'',no:'',ask:false,more:false,extra:[],tour:'',date:'',date2:'',mail:false,dateOpen:false,peopleOpen:false,time:'',plan:'',bikes:{},adult:2,kid:0,name:'',email:'',tel:'',height:'',stay:'',memo:''};if(m)S.adult=0;go(m?3:1);}
   save();});
-$('#form').addEventListener('input',e=>{const x=e.target;
+$('#form').addEventListener('input',e=>{const x=e.target;S.sid='';
+  if(x.id==='pick'){S.tour=x.value;S.time='';$('.js_other').hidden=S.tour!=='other';plan();save();return;}
+  if(x.id==='timeIn'){S.time=x.value;$$('.js_times input').forEach(i=>{i.checked=false;});save();return;}
+  if(x.name==='time')$('#timeIn').value='';
+  if(x.name==='way'||x.id==='by'||x.id==='other')err(x.name||x.id,'');
   if(x.name==='tour'){S.tour=x.value;S.time='';S.extra=S.extra.filter(i=>i!==S.tour);if(S.ask)S={...S,ask:false,dateOpen:false,peopleOpen:false};bar();plan();}
   else if(x.name==='extra')S.extra=x.checked?[...S.extra,x.value]:S.extra.filter(i=>i!==x.value);
   else if(x.type==='checkbox'){S[x.id]=x.checked;err(x.id==='dateOpen'?'date':'people','');plan();}
   else if(x.type==='radio')S[x.name]=x.value;else if(x.id in S)S[x.id]=x.value;
-  if(x.id==='date')err('date',S.date?dateError():'');else if(x.id==='name'||x.id==='email')err(x.id,'');
+  if(x.id==='date2')err('date2',date2Error());if(x.id==='date'){err('date',S.date?dateError():'');if(desk())plan();}else if(x.id==='name'||x.id==='email')err(x.id,'');
   save();});
-const start=d=>{if(d&&d.step)S={...S,...d};render();};
+function fromHash(){
+  const h=location.hash.slice(1),m=h.match(/^(\d+)?(?:-?(en))?$/);
+  if(DESK[h])S={...S,mode:h,lang:'ja',step:3,adult:0,by:S.by||store.get()};
+  else{if(S.mode)S={...S,mode:'',step:1,adult:2};if(h&&m){if(m[2])S.lang='en';if(WEB[m[1]])S={...S,tour:WEB[m[1]],step:2,arrived:true};}}
+}
+addEventListener('hashchange',()=>{fromHash();render();});
+const start=d=>{if(d&&d.step)S={...S,...d};else fromHash();render();};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }</script>
 </body></html>
