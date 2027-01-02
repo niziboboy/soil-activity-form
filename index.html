@@ -44,9 +44,14 @@ img{display:block;max-width:100%}
 .desk{background:var(--primary-color);color:#fff;padding:20px 0}
 .desk h1{font-size:24px;line-height:1.4}.desk p{font-size:14px;margin-top:4px}
 .desk_fields{max-width:620px;margin-inline:auto}
-.is-desk .hero,.is-desk .steps,.is-desk .tour img,.is-desk .bikes img,.is-desk .js_more,.is-desk .js_guest,.is-desk .js_policy,.is-desk #change{display:none!important}
+.is-desk .hero,.is-desk .steps,.is-desk .tour img,.is-desk .js_more,.is-desk .js_guest,.is-desk .js_policy,.is-desk #change{display:none!important}
 .is-desk .l_section{padding-block:24px}
-.is-desk .bikes .count{padding-top:10px}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}
+.pickc{position:relative;font-size:13px;line-height:1.45;cursor:pointer}.pickc input,.picko input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.pickc img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin-bottom:5px}.pickc:has(:focus-visible){outline:3px solid var(--primary-color);outline-offset:3px;border-radius:8px}
+.picked{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center}.picked img{width:96px;height:72px;object-fit:cover;border-radius:8px}.picked b{line-height:1.45}
+.picked button{min-height:44px;padding:0 16px;border:1px solid var(--line-color);border-radius:22px;background:#fff;font-size:14px}
+@media(min-width:768px){.picks{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .is-desk .plan{grid-template-columns:minmax(0,1fr);max-width:620px;margin-inline:auto;gap:24px}
 .is-desk #step-2 .l_inner{max-width:620px}
 .field select{-webkit-appearance:auto!important;appearance:auto!important}
@@ -95,7 +100,7 @@ img{display:block;max-width:100%}
   <fieldset class="field js_staff"><legend>入口<span class="req">必須</span></legend><div class="chips js_ways"></div><p class="field_error" id="way-error" role="alert"></p></fieldset>
   <fieldset class="field js_partner"><legend>内容<span class="req">必須</span></legend><div class="chips js_kinds"></div><p class="u_note">変更とキャンセルは、ゲスト名と前の実施日を「ご要望・伝えておくこと」に書いてください。</p></fieldset>
   <div class="field"><label for="by">入力した人<span class="req">必須</span></label><input id="by" autocomplete="off"><p class="field_error" id="by-error" role="alert"></p></div>
-  <div class="field"><label for="pick">体験</label><select id="pick"></select></div>
+  <fieldset class="field"><legend>体験</legend><div class="js_picks"></div></fieldset>
   <div class="field js_other"><label for="other">体験の名前<span class="req">必須</span></label><input id="other" autocomplete="off"><p class="field_error" id="other-error" role="alert"></p></div>
 </div></div></section>
 
@@ -326,6 +331,13 @@ function bar(){
   $('.js_pick').textContent=S.step===1?(x?x.n[L()]:t('pickNone')):'';if(desk())$('#back').hidden=S.step!==4;
   $('#next').textContent=S.step===4?(desk()?'送信する':t('send')):S.step===3?t('check'):t('next');$('#next').disabled=S.step===1&&!x;
 }
+// スタッフ・Azumi・NAH 用：写真で体験を選ぶ。選んだら1行にたたむ
+function picks(){
+  const x=tour(),o=(v,n)=>`<label class="chip"><input type="radio" name="pick" id="pick-${v||'none'}" value="${v}" ${S.tour===v?'checked':''}><span>${n}</span></label>`;
+  $('.js_picks').innerHTML=x?`<div class="picked"><img src="img/${x.id}.jpg" width="96" height="72" alt=""><b>${x.n[0]}</b><button type="button" id="repick">変える</button></div>`
+    :`<div class="picks">${TOURS.map(q=>`<label class="pickc"><input type="radio" name="pick" id="pick-${q.id}" value="${q.id}"><img src="img/${q.id}.jpg" width="168" height="126" loading="lazy" alt="">${q.n[0]}</label>`).join('')}</div><div class="chips open">${o('','未定・質問だけ')}${o('other','その他（名前を入力）')}</div>`;
+  $('.js_other').hidden=S.tour!=='other';
+}
 function render(){
   document.documentElement.lang=S.lang;
   $$('[data-t]').forEach(e=>{e.innerHTML=t(e.dataset.t);});
@@ -340,7 +352,7 @@ function render(){
     $('.js_desk-title').textContent=d.title;$('.js_desk-lead').textContent=d.lead;
     $$('.js_staff').forEach(e=>{e.hidden=!!d.way;});$$('.js_partner').forEach(e=>{e.hidden=!d.way;});$('.js_stay').hidden=!!d.stay;
     $('.js_ways').innerHTML=WAYS.map((w,i)=>chip('way',w,w,i)).join('');$('.js_kinds').innerHTML=KINDS.map((w,i)=>chip('kind',w,w,i)).join('');
-    $('#pick').innerHTML=[['','未定・質問だけ'],...TOURS.map(x=>[x.id,x.n[0]]),['other','その他（名前を入力）']].map(o=>`<option value="${o[0]}" ${S.tour===o[0]?'selected':''}>${esc(o[1])}</option>`).join('');
+    picks();
     $('.js_other').hidden=S.tour!=='other';['by','other','ref','amount'].forEach(k=>{$('#'+k).value=S[k];});
     $('[data-t=name]').textContent='ゲストのお名前';$('[data-t=memo]').textContent='ご要望・伝えておくこと';
   }
@@ -384,12 +396,13 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   else if(b.dataset.key){S.sid='';const k=b.dataset.key,by=+b.dataset.by,id=b.id;if(k.startsWith('b:')){const n=k.slice(2);S.bikes[n]=Math.max(0,(S.bikes[n]||0)+by);}else S[k]=Math.max(0,S[k]+by);counts();err('people','');const f=$('#'+id);(f.disabled?f.parentNode.querySelector('button:not(:disabled)'):f).focus();}
   else if(b.id==='undecided'){S={...S,more:false,extra:[],tour:'',time:'',ask:true,dateOpen:true,peopleOpen:true};go(3);}
   else if(b.id==='more'){S.more=true;plan();$('.js_extra-list input').focus();}
+  else if(b.id==='repick'){S.tour='';S.time='';S.sid='';picks();plan();$('.pickc input').focus({preventScroll:true});}
   else if(b.id==='change')go(1);
   else if(b.id==='back')go(S.step-1);
   else if(b.id==='restart'){const m=desk();S={...S,arrived:false,way:'',kind:'新規',other:'',ref:'',amount:'',sid:'',no:'',ask:false,more:false,extra:[],tour:'',date:'',date2:'',mail:false,dateOpen:false,peopleOpen:false,time:'',plan:'',bikes:{},adult:2,kid:0,pre:0,name:'',email:'',tel:'',height:'',stay:'',memo:''};if(m)S.adult=0;go(m?3:1);}
   save();});
 $('#form').addEventListener('input',e=>{const x=e.target;S.sid='';
-  if(x.id==='pick'){S.tour=x.value;S.time='';$('.js_other').hidden=S.tour!=='other';plan();save();return;}
+  if(x.name==='pick'){S.tour=x.value;S.time='';picks();plan();const f=$('#repick')||$('#pick-'+(S.tour||'none'));f.focus({preventScroll:true});if(tour())$('.js_picks').scrollIntoView({block:'center'});save();return;}
   if(x.id==='timeIn'){S.time=x.value;$$('.js_times input').forEach(i=>{i.checked=false;});save();return;}
   if(x.name==='time')$('#timeIn').value='';
   if(x.name==='way'||x.id==='by'||x.id==='other')err(x.name||x.id,'');
